@@ -24,7 +24,7 @@ const A = Math.PI * ((PROP_IN * 0.0254) / 2) ** 2;
 const minis = MINIS.map(({ extra, w, ms, ...m }) => {
   const cell = m.code === "F10" ? LONG : CELL, parts = { ...COMMON, ...extra, battery: cell.g }, mass = Object.values(parts).reduce((a, b) => a + b, 0);
   const T = ((mass / 1000) * G) / 4, hover = ((4 * T * Math.sqrt(T / (2 * RHO * A))) / (FM * ETA)) * CAUTION;
-  return { ...m, mass_g: Math.round(mass), prop_in: PROP_IN, battery_wh: cell.wh, hover_w: Math.round(hover), electronics_w: w, flight_min: Math.floor((cell.wh * USABLE * (1 - RESERVE) * 60) / (hover + w)), speed_ms: ms, ...(m.link === "radio" && { folded_mm: { XL: [154, 82, 84], XR: [158, 82, 76] }[m.code] ?? [154, 82, 76] }), parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, Math.round(v)])) };
+  return { ...m, mass_g: Math.round(mass), prop_in: PROP_IN, battery_wh: cell.wh, hover_w: Math.round(hover), electronics_w: w, flight_min: Math.floor((cell.wh * USABLE * (1 - RESERVE) * 60) / (hover + w)), speed_ms: ms, ...(m.link === "radio" && { folded_mm: { XL: [154, 82, 81], XR: [158, 82, 76] }[m.code] ?? [154, 82, 76] }), parts: Object.fromEntries(Object.entries(parts).map(([k, v]) => [k, Math.round(v)])) };
 });
 const mean = (link) => { const l = minis.filter((m) => m.link === link); return l.reduce((n, m) => n + m.mass_g, 0) / l.length / 1000; };
 const mini = mean("radio"), fil = mean("fibre");
