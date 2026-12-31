@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Release and recovery · Mussol</title>
+<meta name="description" content="The minis leave in the air and come back on the ground. This page is the design. The demo flies it from the approach to the landing of the last mini.">
+<meta name="theme-color" content="#0c0b10">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/PlusJakartaDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header>
+  <button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="brand" href="index.html"><img src="icon.svg" width="22" height="22" alt="">Mussol <span>Docs</span></a>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd>/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="demo" href="../">Open the demo</a>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Pages"><p>Start</p><ul><li><a href="index.html">Welcome</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="glossary.html">Glossary</a></li></ul><p>The system</p><ul><li><a href="aircraft.html">Aircraft</a></li><li><a href="release-and-recovery.html" aria-current="page">Release and recovery</a></li><li><a href="fibre-and-radio.html">Fibre and radio</a></li><li><a href="swarm.html">The swarm</a></li></ul><p>Use it</p><ul><li><a href="rescue-guide.html">The panel, for rescue teams</a></li><li><a href="plan-a-mission.html">Plan a mission</a></li></ul><p>Reference</p><ul><li><a href="calculations.html">Calculations</a></li></ul></nav>
+  <main id="content" tabindex="-1">
+    <p class="group">The system</p>
+    <article><h1 id="release-and-recovery">Release and recovery</h1>
+<p>The minis leave in the air and come back on the ground. This page is the design. The demo flies it from the approach to the landing of the last mini.</p>
+<h2 id="release">Release<a class="anchor" href="#release" aria-label="Link to this section">#</a></h2>
+<ol><li>The Duc slows down to 19 m/s, some 90 m above the site, and opens the doors of the bay.</li><li>The minis stand in their cells with the nose down. They leave one by one, so that each has its own air.</li><li>A mini falls for about a second, away from the carrier. It opens its arms, starts its motors and flies.</li><li>The Brancas go down with their Fils on them. The Fils take off from the ground, with the end of the fibre already held.</li></ol>
+<p><a class="picture" href="images/duc-40-bay.jpg"><img src="images/duc-40-bay.jpg" alt="The bay, open" loading="lazy"></a></p>
+<h2 id="recovery">Recovery<a class="anchor" href="#recovery" aria-label="Link to this section">#</a></h2>
+<ol><li>Each mini knows how much battery the way back needs, and flies to the meeting point in time. They land one by one.</li><li>The team folds them and puts them in a <strong>cassette</strong>, nose down. The gold feet of the mini are its contacts, and the cassette charges it.</li><li>The Duc lands on a short runway. The empty cassette comes out from below, and a full one goes in.</li><li>The Duc takes off again. With two sets of minis, one flies while the other charges.</li></ol>
+<p><a class="picture" href="images/cassette.jpg"><img src="images/cassette.jpg" alt="A cassette with 36 minis" loading="lazy"></a></p>
+<p>The Fils go back to their Branca with a new reel, and the fibre that was laid is collected.</p>
+<h2 id="why-not-in-the-air">Why not in the air<a class="anchor" href="#why-not-in-the-air" aria-label="Link to this section">#</a></h2>
+<p>The Duc needs more than 14 m/s to fly when it is full, and a mini has less battery at the end than at any other moment. To catch 40 of them one by one, at that speed, would spend what they keep to come back safely. On the ground, all of them can land in a few minutes, and the carrier is free to go for others.</p>
+<h2 id="next">Next<a class="anchor" href="#next" aria-label="Link to this section">#</a></h2>
+<p>A box on the ground that folds and loads the minis by itself, so that nobody has to be at the meeting point.</p></article>
+    <nav class="turn" aria-label="Before and next"><a rel="prev" href="aircraft.html"><small>Before</small>Aircraft</a><a rel="next" href="fibre-and-radio.html"><small>Next</small>Fibre and radio</a></nav>
+    <footer><a href="https://github.com/oroneta/mussol/blob/main/docs/guide/release-and-recovery.md">See this page on GitHub</a><span>© Oroneta</span></footer>
+  </main>
+  <nav id="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#release">Release</a></li><li><a href="#recovery">Recovery</a></li><li><a href="#why-not-in-the-air">Why not in the air</a></li><li><a href="#next">Next</a></li></ul></nav>
+</div>
+</body>
+</html>
