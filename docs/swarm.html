@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The swarm · Mussol</title>
+<meta name="description" content="Nobody pilots the minis. The team gives the site and the meeting point, and the swarm shares out the work.">
+<meta name="theme-color" content="#0c0b10">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/PlusJakartaDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header>
+  <button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="brand" href="index.html"><img src="icon.svg" width="22" height="22" alt="">Mussol <span>Docs</span></a>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd>/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="demo" href="../">Open the demo</a>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Pages"><p>Start</p><ul><li><a href="index.html">Welcome</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="glossary.html">Glossary</a></li></ul><p>The system</p><ul><li><a href="aircraft.html">Aircraft</a></li><li><a href="fibre-and-radio.html">Fibre and radio</a></li><li><a href="swarm.html" aria-current="page">The swarm</a></li></ul><p>Use it</p><ul><li><a href="rescue-guide.html">The panel, for rescue teams</a></li><li><a href="plan-a-mission.html">Plan a mission</a></li></ul><p>Reference</p><ul><li><a href="calculations.html">Calculations</a></li></ul></nav>
+  <main id="content" tabindex="-1">
+    <p class="group">The system</p>
+    <article><h1 id="the-swarm">The swarm</h1>
+<p>Nobody pilots the minis. The team gives the site and the meeting point, and the swarm shares out the work.</p>
+<p><a class="picture" href="images/swarm.jpg"><img src="images/swarm.jpg" alt="Swarm: what each mini does, where it is and how it talks" loading="lazy"></a></p>
+<h2 id="how-a-mini-chooses">How a mini chooses<a class="anchor" href="#how-a-mini-chooses" aria-label="Link to this section">#</a></h2>
+<ol><li>It looks at the edges of the map, where the known meets the unknown.</li><li>It takes the edge that adds the most for the way it costs.</li><li>It claims it, so that nobody else goes there.</li><li>It flies there over what is known, 1 m or more from the others.</li></ol>
+<p>When it arrives, it chooses again. If it is lost, its claim is free again.</p>
+<h2 id="the-second-look">The second look<a class="anchor" href="#the-second-look" aria-label="Link to this section">#</a></h2>
+<p>A room can be on the map before any camera was near enough to see a person in it. When there are no edges left, the minis go back to those rooms and to the roofs.</p>
+<h2 id="how-sure-it-is">How sure it is<a class="anchor" href="#how-sure-it-is" aria-label="Link to this section">#</a></h2>
+<p>One Scout can take a warm machine for a person. That is why a find begins as <strong>possible</strong>, and other minis pass by. A Thermal settles it best, and the panel shows the confidence and who saw it.</p>
+<h2 id="coming-home">Coming home<a class="anchor" href="#coming-home" aria-label="Link to this section">#</a></h2>
+<p>Each mini always knows how much battery the way back needs, and leaves in time. Posts take off last, so that the others keep their link.</p>
+<h2 id="what-the-tests-check">What the tests check<a class="anchor" href="#what-the-tests-check" aria-label="Link to this section">#</a></h2>
+<p>Every test is a whole mission, in the simulator:</p>
+<ul><li>40 minis map the site, keep 1 m apart and come back.</li><li>The map of all only has what somebody has seen and told.</li><li>With a cut fibre, five minis lost, interference and an aftershock, the rest finish, and nobody is forgotten.</li><li><strong>Return all</strong> brings everybody home.</li></ul></article>
+    <nav class="turn" aria-label="Before and next"><a rel="prev" href="fibre-and-radio.html"><small>Before</small>Fibre and radio</a><a rel="next" href="rescue-guide.html"><small>Next</small>The panel, for rescue teams</a></nav>
+    <footer><a href="https://github.com/oroneta/mussol/blob/main/docs/guide/swarm.md">See this page on GitHub</a><span>© Oroneta</span></footer>
+  </main>
+  <nav id="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#how-a-mini-chooses">How a mini chooses</a></li><li><a href="#the-second-look">The second look</a></li><li><a href="#how-sure-it-is">How sure it is</a></li><li><a href="#coming-home">Coming home</a></li><li><a href="#what-the-tests-check">What the tests check</a></li></ul></nav>
+</div>
+</body>
+</html>

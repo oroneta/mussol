@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Fibre and radio · Mussol</title>
+<meta name="description" content="A map is only useful when it comes out. Concrete and rock stop radio, so Mussol uses three ways and mixes them.">
+<meta name="theme-color" content="#0c0b10">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/PlusJakartaDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header>
+  <button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="brand" href="index.html"><img src="icon.svg" width="22" height="22" alt="">Mussol <span>Docs</span></a>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd>/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="demo" href="../">Open the demo</a>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Pages"><p>Start</p><ul><li><a href="index.html">Welcome</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="glossary.html">Glossary</a></li></ul><p>The system</p><ul><li><a href="aircraft.html">Aircraft</a></li><li><a href="fibre-and-radio.html" aria-current="page">Fibre and radio</a></li><li><a href="swarm.html">The swarm</a></li></ul><p>Use it</p><ul><li><a href="rescue-guide.html">The panel, for rescue teams</a></li><li><a href="plan-a-mission.html">Plan a mission</a></li></ul><p>Reference</p><ul><li><a href="calculations.html">Calculations</a></li></ul></nav>
+  <main id="content" tabindex="-1">
+    <p class="group">The system</p>
+    <article><h1 id="fibre-and-radio">Fibre and radio</h1>
+<p>A map is only useful when it comes out. Concrete and rock stop radio, so Mussol uses three ways and mixes them.</p>
+<h2 id="by-radio-from-one-to-the-next">By radio, from one to the next<a class="anchor" href="#by-radio-from-one-to-the-next" aria-label="Link to this section">#</a></h2>
+<p>Each Xot passes on what it hears. A mini deep inside reaches the Duc in a few hops.</p>
+<h2 id="with-posts">With posts<a class="anchor" href="#with-posts" aria-label="Link to this section">#</a></h2>
+<p>A Relay flies to where the radio fades, lands there and stops its motors. From then on it only repeats, and that takes little battery.</p>
+<h2 id="by-optical-fibre">By optical fibre<a class="anchor" href="#by-optical-fibre" aria-label="Link to this section">#</a></h2>
+<p>A Fil carries its reel on board and leaves the fibre behind as it goes, so nothing is dragged. The other end is in the Branca.</p>
+<ul><li>It goes round corners and through rock, as far as its length.</li><li>Interference does not touch it, and it does not interfere with anything.</li><li>Bare fibre weighs about 67 g for each kilometre, calculated.</li><li>A Fil also has a short radio, so it is the way out for the Xots around it.</li></ul>
+<p><a class="picture" href="images/links.jpg"><img src="images/links.jpg" alt="Links: fibre in blue and radio in violet" loading="lazy"></a></p>
+<h2 id="when-there-is-no-link">When there is no link<a class="anchor" href="#when-there-is-no-link" aria-label="Link to this section">#</a></h2>
+<p>The mini goes on, and keeps its map. After 45 seconds alone, it carries the map back until somebody hears it. In the panel, a mini without a link is amber.</p>
+<p><a class="picture" href="images/links-interference.jpg"><img src="images/links-interference.jpg" alt="The same swarm under strong interference: the fibres stay" loading="lazy"></a></p>
+<h2 id="how-much-it-helps">How much it helps<a class="anchor" href="#how-much-it-helps" aria-label="Link to this section">#</a></h2>
+<p>The same missions in the simulator, with three disasters of each kind. &quot;With a link&quot; is the average share of the minis that can talk at any moment.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col"></th><th scope="col">90 % of the map after</th><th scope="col">With a link</th></tr></thead><tbody><tr><td><strong>Mine</strong></td><td>Fibre and relays</td><td>198 to 207 s</td><td>73 to 79 %</td></tr><tr><td></td><td>Relays, no fibre</td><td>213 to 262 s</td><td>43 to 52 %</td></tr><tr><td></td><td>Radio alone</td><td>257 to 275 s</td><td>36 to 37 %</td></tr><tr><td><strong>District</strong></td><td>Fibre and relays</td><td>174 to 183 s</td><td>92 to 94 %</td></tr><tr><td></td><td>Relays, no fibre</td><td>181 to 205 s</td><td>83 to 87 %</td></tr><tr><td></td><td>Radio alone</td><td>189 to 197 s</td><td>83 to 87 %</td></tr></tbody></table></div>
+<p>In all 18 missions the swarm found every person, mapped 99 % or more of what can be reached, and brought its 40 minis home in 6 to 9 minutes.</p>
+<p>Fibre makes the most difference in the mine, where radio does not get out through the rock. The reaches by radio are assumptions, and <a href="https://github.com/oroneta/mussol/blob/main/spec/ARCHITECTURE.md#links">Architecture</a> has them all. To repeat it: <code>pnpm bench mine 1 3</code>.</p></article>
+    <nav class="turn" aria-label="Before and next"><a rel="prev" href="aircraft.html"><small>Before</small>Aircraft</a><a rel="next" href="swarm.html"><small>Next</small>The swarm</a></nav>
+    <footer><a href="https://github.com/oroneta/mussol/blob/main/docs/guide/fibre-and-radio.md">See this page on GitHub</a><span>© Oroneta</span></footer>
+  </main>
+  <nav id="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#by-radio-from-one-to-the-next">By radio, from one to the next</a></li><li><a href="#with-posts">With posts</a></li><li><a href="#by-optical-fibre">By optical fibre</a></li><li><a href="#when-there-is-no-link">When there is no link</a></li><li><a href="#how-much-it-helps">How much it helps</a></li></ul></nav>
+</div>
+</body>
+</html>

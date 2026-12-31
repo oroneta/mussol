@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>The panel, for rescue teams · Mussol</title>
+<meta name="description" content="The minis look for people. You decide what each find is, and who goes in.">
+<meta name="theme-color" content="#0c0b10">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/PlusJakartaDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header>
+  <button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="brand" href="index.html"><img src="icon.svg" width="22" height="22" alt="">Mussol <span>Docs</span></a>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd>/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="demo" href="../">Open the demo</a>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Pages"><p>Start</p><ul><li><a href="index.html">Welcome</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="glossary.html">Glossary</a></li></ul><p>The system</p><ul><li><a href="aircraft.html">Aircraft</a></li><li><a href="fibre-and-radio.html">Fibre and radio</a></li><li><a href="swarm.html">The swarm</a></li></ul><p>Use it</p><ul><li><a href="rescue-guide.html" aria-current="page">The panel, for rescue teams</a></li><li><a href="plan-a-mission.html">Plan a mission</a></li></ul><p>Reference</p><ul><li><a href="calculations.html">Calculations</a></li></ul></nav>
+  <main id="content" tabindex="-1">
+    <p class="group">Use it</p>
+    <article><h1 id="the-panel-for-rescue-teams">The panel, for rescue teams</h1>
+<p>The minis look for people. <strong>You decide what each find is, and who goes in.</strong></p>
+<p>Everything here can be practised in the demo. It is marked <strong>Simulated</strong>, and it moves no real drone.</p>
+<h2 id="the-screens">The screens<a class="anchor" href="#the-screens" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Screen</th><th scope="col">For</th></tr></thead><tbody><tr><td><strong>Dashboard</strong></td><td>How much is on the map, by minute and by height</td></tr><tr><td><strong>Operations</strong></td><td>The map, and most of the work</td></tr><tr><td><strong>People</strong></td><td>Every possible person, with its decision</td></tr><tr><td><strong>Swarm</strong></td><td>Each mini: what it does, where, and its battery</td></tr><tr><td><strong>Links</strong></td><td>Who hears whom</td></tr><tr><td><strong>Black box</strong></td><td>Everything that happened, in order</td></tr></tbody></table></div>
+<p><a class="picture" href="images/dashboard.jpg"><img src="images/dashboard.jpg" alt="Dashboard: the map by minute and by height" loading="lazy"></a></p>
+<h2 id="look-inside">Look inside<a class="anchor" href="#look-inside" aria-label="Link to this section">#</a></h2>
+<ul><li>Drag to turn the map. Use <strong>+</strong> and <strong>-</strong> to come closer, and the frame for the whole site.</li><li><strong>Pull the bar on the left down</strong> to hide what is above a height. That is how you see a floor or a tunnel.</li><li>Blue is above the street, and violet is below. White is what has just been mapped.</li></ul>
+<h2 id="when-a-possible-person-appears">When a possible person appears<a class="anchor" href="#when-a-possible-person-appears" aria-label="Link to this section">#</a></h2>
+<p><a class="picture" href="images/person.jpg"><img src="images/person.jpg" alt="A possible person in the station, and the way in" loading="lazy"></a></p>
+<ol><li>Press it, on the map or in the list. The map goes there and cuts the floors above.</li><li>See who saw it, and the confidence.</li><li>The <strong>green line</strong> is the way in from the meeting point. <strong>Again</strong> draws it over the newest map.</li><li>Decide: <strong>Confirm</strong> or <strong>Not a person</strong>.</li></ol>
+<p>The map has what the minis saw. It does not say if a floor holds, so the team on the ground always has the last word on a way.</p>
+<h2 id="a-mini">A mini<a class="anchor" href="#a-mini" aria-label="Link to this section">#</a></h2>
+<p><a class="picture" href="images/mini.jpg"><img src="images/mini.jpg" alt="A mini with fibre, and what it has mapped from its place" loading="lazy"></a></p>
+<p>Press a mini to see its place, its link, its battery and the map from where it is. <strong>Return</strong> brings back only that one.</p>
+<h2 id="return-all">Return all<a class="anchor" href="#return-all" aria-label="Link to this section">#</a></h2>
+<p>It is at the top of every screen. All the minis stop what they do and go to the meeting point.</p>
+<h2 id="on-a-phone">On a phone<a class="anchor" href="#on-a-phone" aria-label="Link to this section">#</a></h2>
+<p>The same panel, with the map on top and the finds below.</p>
+<p><a class="picture" href="images/phone.jpg"><img src="images/phone.jpg" alt="The mine on a phone" loading="lazy"></a></p></article>
+    <nav class="turn" aria-label="Before and next"><a rel="prev" href="swarm.html"><small>Before</small>The swarm</a><a rel="next" href="plan-a-mission.html"><small>Next</small>Plan a mission</a></nav>
+    <footer><a href="https://github.com/oroneta/mussol/blob/main/docs/guide/rescue-guide.md">See this page on GitHub</a><span>© Oroneta</span></footer>
+  </main>
+  <nav id="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-screens">The screens</a></li><li><a href="#look-inside">Look inside</a></li><li><a href="#when-a-possible-person-appears">When a possible person appears</a></li><li><a href="#a-mini">A mini</a></li><li><a href="#return-all">Return all</a></li><li><a href="#on-a-phone">On a phone</a></li></ul></nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>How it works · Mussol</title>
+<meta name="description" content="">
+<meta name="theme-color" content="#0c0b10">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/PlusJakartaDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header>
+  <button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="brand" href="index.html"><img src="icon.svg" width="22" height="22" alt="">Mussol <span>Docs</span></a>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd>/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="demo" href="../">Open the demo</a>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Pages"><p>Start</p><ul><li><a href="index.html">Welcome</a></li><li><a href="how-it-works.html" aria-current="page">How it works</a></li><li><a href="glossary.html">Glossary</a></li></ul><p>The system</p><ul><li><a href="aircraft.html">Aircraft</a></li><li><a href="fibre-and-radio.html">Fibre and radio</a></li><li><a href="swarm.html">The swarm</a></li></ul><p>Use it</p><ul><li><a href="rescue-guide.html">The panel, for rescue teams</a></li><li><a href="plan-a-mission.html">Plan a mission</a></li></ul><p>Reference</p><ul><li><a href="calculations.html">Calculations</a></li></ul></nav>
+  <main id="content" tabindex="-1">
+    <p class="group">Start</p>
+    <article><h1 id="how-it-works">How it works</h1>
+<h2 id="the-parts">The parts<a class="anchor" href="#the-parts" aria-label="Link to this section">#</a></h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><strong>Duc</strong></td><td>The carrier. It brings the minis, sees the site first and stays above as the highest radio</td></tr><tr><td><strong>Xot</strong></td><td>Minis that talk by radio, from one to the next</td></tr><tr><td><strong>Fil</strong></td><td>Minis that unroll an optical fibre behind them</td></tr><tr><td><strong>Branca</strong></td><td>A base on the ground where the fibres end</td></tr><tr><td><strong>The panel</strong></td><td>The map, the possible people and the orders, in the browser</td></tr></tbody></table></div>
+<h2 id="a-mission-step-by-step">A mission, step by step<a class="anchor" href="#a-mission-step-by-step" aria-label="Link to this section">#</a></h2>
+<ol><li><strong>Survey.</strong> Duc passes over the site and draws the first map: streets, roofs and holes.</li><li><strong>Release.</strong> It opens its cells one by one. Each mini falls, unfolds its arms and flies. The Brancas go down with their Fils.</li><li><strong>Search.</strong> The minis go in. Each one chooses the place that adds the most map, and tells the others.</li><li><strong>People.</strong> Warmth or a shape makes a possible person. More minis pass by to be sure. <strong>A person decides.</strong></li><li><strong>Return.</strong> When there is nothing new to reach, everybody flies to the meeting point.</li></ol>
+<p><a class="picture" href="images/person.jpg"><img src="images/person.jpg" alt="Possible person: who saw it, how sure they are, and the way in" loading="lazy"></a></p>
+<h2 id="when-something-fails">When something fails<a class="anchor" href="#when-something-fails" aria-label="Link to this section">#</a></h2>
+<p>You can try each of these with a button in the demo.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">What fails</th><th scope="col">What happens</th></tr></thead><tbody><tr><td>A fibre is cut</td><td>The Fil goes on by radio</td></tr><tr><td>Five minis are lost</td><td>Their places are free again, and the others take them</td></tr><tr><td>Strong interference</td><td>Minis without a link keep their map and carry it back. The fibres do not notice</td></tr><tr><td>An aftershock closes ways</td><td>The minis find it out and look for other ways</td></tr><tr><td>A battery gets low</td><td>The mini goes back while it still has enough for the way</td></tr></tbody></table></div>
+<h2 id="what-it-gives-to-the-team">What it gives to the team<a class="anchor" href="#what-it-gives-to-the-team" aria-label="Link to this section">#</a></h2>
+<p>A map in three dimensions, by height, that can be cut to look inside. Possible people, with how sure the swarm is. And the way in to each one from the meeting point, over the map that is known at that moment.</p></article>
+    <nav class="turn" aria-label="Before and next"><a rel="prev" href="index.html"><small>Before</small>Welcome</a><a rel="next" href="glossary.html"><small>Next</small>Glossary</a></nav>
+    <footer><a href="https://github.com/oroneta/mussol/blob/main/docs/guide/how-it-works.md">See this page on GitHub</a><span>© Oroneta</span></footer>
+  </main>
+  <nav id="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-parts">The parts</a></li><li><a href="#a-mission-step-by-step">A mission, step by step</a></li><li><a href="#when-something-fails">When something fails</a></li><li><a href="#what-it-gives-to-the-team">What it gives to the team</a></li></ul></nav>
+</div>
+</body>
+</html>

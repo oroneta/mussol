@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Aircraft · Mussol</title>
+<meta name="description" content="Design concepts. Every figure is calculated, and the method is in Calculations .">
+<meta name="theme-color" content="#0c0b10">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/PlusJakartaDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header>
+  <button id="open" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="brand" href="index.html"><img src="icon.svg" width="22" height="22" alt="">Mussol <span>Docs</span></a>
+  <div class="find" role="search">
+    <input id="q" type="search" placeholder="Search" aria-label="Search the documentation" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd>/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <a class="demo" href="../">Open the demo</a>
+</header>
+<div class="frame">
+  <nav id="menu" aria-label="Pages"><p>Start</p><ul><li><a href="index.html">Welcome</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="glossary.html">Glossary</a></li></ul><p>The system</p><ul><li><a href="aircraft.html" aria-current="page">Aircraft</a></li><li><a href="fibre-and-radio.html">Fibre and radio</a></li><li><a href="swarm.html">The swarm</a></li></ul><p>Use it</p><ul><li><a href="rescue-guide.html">The panel, for rescue teams</a></li><li><a href="plan-a-mission.html">Plan a mission</a></li></ul><p>Reference</p><ul><li><a href="calculations.html">Calculations</a></li></ul></nav>
+  <main id="content" tabindex="-1">
+    <p class="group">The system</p>
+    <article><h1 id="aircraft">Aircraft</h1>
+<p>Design concepts. Every figure is calculated, and the method is in <a href="calculations.html">Calculations</a>.</p>
+<h2 id="the-carriers">The carriers<a class="anchor" href="#the-carriers" aria-label="Link to this section">#</a></h2>
+<p><a class="picture" href="images/duc-40.jpg"><img src="images/duc-40.jpg" alt="Duc 40, from below, with its cells" loading="lazy"></a></p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Duc 40</th><th scope="col">Duc 240</th></tr></thead><tbody><tr><td>Minis on board</td><td>40</td><td>240</td></tr><tr><td>Cells</td><td>36, in one bay</td><td>216, in six bays</td></tr><tr><td>Brancas</td><td>2, with 2 Fils each</td><td>6, with 4 Fils each</td></tr><tr><td>Take-off mass</td><td>54 kg</td><td>254 kg</td></tr><tr><td>Span</td><td>3.8 m</td><td>8.4 m</td></tr><tr><td>Speed at release</td><td>20 m/s</td><td>22 m/s</td></tr><tr><td>Time in the air</td><td>51 min</td><td>81 min</td></tr><tr><td>For</td><td>A few blocks, a mine</td><td>A town</td></tr></tbody></table></div>
+<p>The cells open downwards, so a mini leaves by its own weight. After the release the carrier is lighter and circles above as a radio post.</p>
+<h2 id="the-minis">The minis<a class="anchor" href="#the-minis" aria-label="Link to this section">#</a></h2>
+<p><a class="picture" href="images/fil-1000.jpg"><img src="images/fil-1000.jpg" alt="Fil 1000, with its reel and its two eyes" loading="lazy"></a></p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Good for</th><th scope="col">Mass</th><th scope="col">In the air</th><th scope="col">Link</th></tr></thead><tbody><tr><td><strong>Xot Scout</strong></td><td>Opening the map, room by room</td><td>297 g</td><td>26 min</td><td>Radio</td></tr><tr><td><strong>Xot Thermal</strong></td><td>The warmth of a person</td><td>309 g</td><td>24 min</td><td>Radio</td></tr><tr><td><strong>Xot Lidar</strong></td><td>Halls and large spaces</td><td>342 g</td><td>20 min</td><td>Radio</td></tr><tr><td><strong>Xot Relay</strong></td><td>Landing where the radio fades, and passing it on</td><td>313 g</td><td>24 min</td><td>Strong radio</td></tr><tr><td><strong>Fil 300</strong></td><td>Basements and ruins</td><td>341 g</td><td>21 min</td><td>300 m of fibre</td></tr><tr><td><strong>Fil 1000</strong></td><td>Tunnels and mines</td><td>396 g</td><td>17 min</td><td>1 km of fibre</td></tr></tbody></table></div>
+<p>All of them share the frame, the motors, the battery and the board. One spare part fits every mini. The times keep 20 % of the battery.</p>
+<p>Folded, a mini fits in its cell. In <strong>Aircraft</strong>, in the demo, you can fold and open each one.</p>
+<h2 id="on-board-of-a-duc-40">On board of a Duc 40<a class="anchor" href="#on-board-of-a-duc-40" aria-label="Link to this section">#</a></h2>
+<p>20 Scouts, 8 Thermals, 4 Lidars, 4 Relays, 2 Fil 300 and 2 Fil 1000.</p></article>
+    <nav class="turn" aria-label="Before and next"><a rel="prev" href="glossary.html"><small>Before</small>Glossary</a><a rel="next" href="fibre-and-radio.html"><small>Next</small>Fibre and radio</a></nav>
+    <footer><a href="https://github.com/oroneta/mussol/blob/main/docs/guide/aircraft.md">See this page on GitHub</a><span>© Oroneta</span></footer>
+  </main>
+  <nav id="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-carriers">The carriers</a></li><li><a href="#the-minis">The minis</a></li><li><a href="#on-board-of-a-duc-40">On board of a Duc 40</a></li></ul></nav>
+</div>
+</body>
+</html>
