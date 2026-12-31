@@ -4,7 +4,7 @@ A swarm for rescue. A carrier shaped like a jet brings 40 mini drones to a disas
 
 ![The map of a collapsed district as the minis build it, with possible people marked](docs/images/operations.jpg)
 
-**Try it:** `pnpm install && pnpm dev`, and open <http://127.0.0.1:5205>. **Read about it:** [the documentation](docs/guide).
+**Try it:** [a whole rescue in your browser](https://oroneta.github.io/mussol/). **Read about it:** [the documentation](https://oroneta.github.io/mussol/docs/).
 
 Mussol is in development. The whole mission runs in a simulator, in your browser, and the aircraft are design concepts sized by calculation.
 
@@ -44,6 +44,7 @@ Figures are [calculated](docs/CALCULATIONS.md). More in [Aircraft](docs/guide/ai
 It needs Node 22.18 or later, and pnpm.
 
 ```bash
+pnpm install
 pnpm dev         # the demo, at http://127.0.0.1:5205
 pnpm test        # whole missions, checked from start to end
 pnpm typecheck
