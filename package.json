@@ -1,0 +1,15 @@
+{
+  "name": "mussol",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "size": "node tools/size.mjs",
+    "dev": "pnpm --filter ./apps/demo dev",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "build": "pnpm --filter ./apps/demo build",
+    "docs": "node docs/site/build.mjs",
+    "bench": "node packages/engine/test/bench.ts"
+  }
+}

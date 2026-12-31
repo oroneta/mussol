@@ -1,0 +1,289 @@
+{
+ "_": "Written by tools/size.mjs. Calculated, not measured.",
+ "minis": [
+  {
+   "code": "XS",
+   "name": "Xot Scout",
+   "link": "radio",
+   "role": "Opens the map, room by room",
+   "sense": {
+    "rays": 56,
+    "range": 9,
+    "person": 5
+   },
+   "sensors": [
+    "depth camera",
+    "camera",
+    "light"
+   ],
+   "mass_g": 297,
+   "prop_in": 4,
+   "battery_wh": 36,
+   "hover_w": 53,
+   "electronics_w": 9,
+   "flight_min": 26,
+   "speed_ms": 3,
+   "folded_mm": [
+    185,
+    78,
+    74
+   ],
+   "parts": {
+    "frame": 38,
+    "motors": 38,
+    "propellers": 6,
+    "flight board": 14,
+    "computer and depth camera": 32,
+    "command radio": 5,
+    "wiring": 10,
+    "battery": 148,
+    "mesh radio": 6
+   }
+  },
+  {
+   "code": "XT",
+   "name": "Xot Thermal",
+   "link": "radio",
+   "role": "Looks for the warmth of a person",
+   "sense": {
+    "rays": 44,
+    "range": 9,
+    "person": 10
+   },
+   "sensors": [
+    "thermal camera",
+    "depth camera",
+    "microphone"
+   ],
+   "mass_g": 309,
+   "prop_in": 4,
+   "battery_wh": 36,
+   "hover_w": 57,
+   "electronics_w": 10,
+   "flight_min": 24,
+   "speed_ms": 2.5,
+   "folded_mm": [
+    185,
+    78,
+    74
+   ],
+   "parts": {
+    "frame": 38,
+    "motors": 38,
+    "propellers": 6,
+    "flight board": 14,
+    "computer and depth camera": 32,
+    "command radio": 5,
+    "wiring": 10,
+    "battery": 148,
+    "mesh radio": 6,
+    "thermal camera": 12
+   }
+  },
+  {
+   "code": "XL",
+   "name": "Xot Lidar",
+   "link": "radio",
+   "role": "Fine map of large spaces",
+   "sense": {
+    "rays": 130,
+    "range": 18,
+    "person": 4
+   },
+   "sensors": [
+    "lidar",
+    "camera"
+   ],
+   "mass_g": 342,
+   "prop_in": 4,
+   "battery_wh": 36,
+   "hover_w": 66,
+   "electronics_w": 14,
+   "flight_min": 20,
+   "speed_ms": 3,
+   "folded_mm": [
+    185,
+    78,
+    74
+   ],
+   "parts": {
+    "frame": 38,
+    "motors": 38,
+    "propellers": 6,
+    "flight board": 14,
+    "computer and depth camera": 32,
+    "command radio": 5,
+    "wiring": 10,
+    "battery": 148,
+    "mesh radio": 6,
+    "solid state lidar": 45
+   }
+  },
+  {
+   "code": "XR",
+   "name": "Xot Relay",
+   "link": "radio",
+   "role": "Lands where the radio fades and passes it on",
+   "sense": {
+    "rays": 24,
+    "range": 8,
+    "person": 4
+   },
+   "sensors": [
+    "depth camera"
+   ],
+   "mass_g": 313,
+   "prop_in": 4,
+   "battery_wh": 36,
+   "hover_w": 58,
+   "electronics_w": 9,
+   "flight_min": 24,
+   "speed_ms": 3,
+   "folded_mm": [
+    185,
+    78,
+    74
+   ],
+   "parts": {
+    "frame": 38,
+    "motors": 38,
+    "propellers": 6,
+    "flight board": 14,
+    "computer and depth camera": 32,
+    "command radio": 5,
+    "wiring": 10,
+    "battery": 148,
+    "mesh radio, high power": 14,
+    "folding antenna": 8
+   }
+  },
+  {
+   "code": "F3",
+   "name": "Fil 300",
+   "link": "fibre",
+   "fibre_m": 300,
+   "role": "Fibre into basements and ruins",
+   "sense": {
+    "rays": 64,
+    "range": 10,
+    "person": 6
+   },
+   "sensors": [
+    "depth camera",
+    "camera",
+    "light"
+   ],
+   "mass_g": 341,
+   "prop_in": 4,
+   "battery_wh": 36,
+   "hover_w": 66,
+   "electronics_w": 10,
+   "flight_min": 21,
+   "speed_ms": 2.5,
+   "folded_mm": [
+    185,
+    78,
+    74
+   ],
+   "parts": {
+    "frame": 38,
+    "motors": 38,
+    "propellers": 6,
+    "flight board": 14,
+    "computer and depth camera": 32,
+    "command radio": 5,
+    "wiring": 10,
+    "battery": 148,
+    "fibre": 20,
+    "reel": 12,
+    "optical converter": 14,
+    "short range radio": 4
+   }
+  },
+  {
+   "code": "F10",
+   "name": "Fil 1000",
+   "link": "fibre",
+   "fibre_m": 1000,
+   "role": "Fibre along tunnels and mines",
+   "sense": {
+    "rays": 64,
+    "range": 12,
+    "person": 6
+   },
+   "sensors": [
+    "depth camera",
+    "camera",
+    "light"
+   ],
+   "mass_g": 396,
+   "prop_in": 4,
+   "battery_wh": 36,
+   "hover_w": 82,
+   "electronics_w": 10,
+   "flight_min": 17,
+   "speed_ms": 3,
+   "folded_mm": [
+    185,
+    78,
+    74
+   ],
+   "parts": {
+    "frame": 38,
+    "motors": 38,
+    "propellers": 6,
+    "flight board": 14,
+    "computer and depth camera": 32,
+    "command radio": 5,
+    "wiring": 10,
+    "battery": 148,
+    "fibre": 67,
+    "reel": 20,
+    "optical converter": 14,
+    "short range radio": 4
+   }
+  }
+ ],
+ "carriers": [
+  {
+   "code": "D40",
+   "name": "Duc 40",
+   "minis": 40,
+   "cells": 36,
+   "bay": "6 x 6",
+   "brancas": 2,
+   "fil_per_branca": 2,
+   "span_m": 3.8,
+   "wing_m2": 3.2,
+   "mass_kg": 54,
+   "load_kg": 17.6,
+   "fuel_kg": 9,
+   "stall_ms": 15,
+   "release_ms": 20,
+   "endurance_min": 51,
+   "thrust_n": 177
+  },
+  {
+   "code": "D240",
+   "name": "Duc 240",
+   "minis": 240,
+   "cells": 216,
+   "bay": "6 bays of 6 x 6",
+   "brancas": 6,
+   "fil_per_branca": 4,
+   "span_m": 8.4,
+   "wing_m2": 12.5,
+   "mass_kg": 254,
+   "load_kg": 91.3,
+   "fuel_kg": 42,
+   "stall_ms": 16.5,
+   "release_ms": 22,
+   "endurance_min": 81,
+   "thrust_n": 679
+  }
+ ],
+ "branca": {
+  "name": "Branca",
+  "mass_kg": 2.4
+ }
+}
