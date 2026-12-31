@@ -1,6 +1,6 @@
 # Mussol
 
-A swarm for rescue. A carrier shaped like a jet brings 40 mini drones to a disaster and releases them in the air. They go into every room, gallery and basement by themselves, and build one map of everything. A person decides who is sent where.
+A swarm for rescue. A carrier shaped like a flying wing brings 40 mini drones to a disaster and releases them in the air. They go into every room, gallery and basement by themselves, and build one map of everything. A person decides who is sent where.
 
 ![The map of a collapsed district as the minis build it, with possible people marked](docs/images/operations.jpg)
 
@@ -15,17 +15,20 @@ Mussol is in development. The whole mission runs in a simulator, in your browser
 3. Each mini chooses where to go next. Nobody pilots them, and no two go to the same place.
 4. Radio does not cross rubble well, so some minis unroll an **optical fibre** behind them, and others land as **radio posts**.
 5. The map shows possible people, and the way in to each one.
-6. Every mini comes back to the meeting point with battery to spare.
+6. Every mini comes back to the meeting point with battery to spare. The team puts them in a cassette, and the Duc takes off with it again.
 
 ## The aircraft
 
+![Duc 40, the carrier](docs/images/duc-40.jpg)
+
 | | What | Carries or links |
 |---|---|---|
-| **Duc 40** | Carrier, 3.8 m of span, 54 kg | 40 minis |
-| **Duc 240** | Carrier for a whole town, 8.4 m of span, 254 kg | 240 minis |
-| **Xot** Scout, Thermal, Lidar, Relay | Minis of about 300 g | Radio, from one to the next |
+| **Duc 40** | Carrier, a flying wing of 4.4 m, 47 kg | 40 minis |
+| **Duc 240** | Carrier for a whole town, 9.2 m, 205 kg | 240 minis |
+| **Xot** Scout, Thermal, Lidar, Relay | Minis of about 190 g, with 3 inch propellers | Radio, from one to the next |
 | **Fil** 300, 1000 | Minis with a reel | Optical fibre, 300 m or 1 km |
 | **Branca** | The base where the fibres end | Released with the minis |
+| **Cassette** | The bay in one piece, with 36 cells | Takes the minis back on board, and charges them |
 
 Figures are [calculated](docs/CALCULATIONS.md). More in [Aircraft](docs/guide/aircraft.md).
 

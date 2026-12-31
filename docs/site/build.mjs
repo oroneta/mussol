@@ -13,6 +13,7 @@ const PAGES = [
   ["Start", "guide/how-it-works.md", "how-it-works", "How it works"],
   ["Start", "guide/glossary.md", "glossary", "Glossary"],
   ["The system", "guide/aircraft.md", "aircraft", "Aircraft"],
+  ["The system", "guide/release-and-recovery.md", "release-and-recovery", "Release and recovery"],
   ["The system", "guide/fibre-and-radio.md", "fibre-and-radio", "Fibre and radio"],
   ["The system", "guide/swarm.md", "swarm", "The swarm"],
   ["Use it", "guide/rescue-guide.md", "rescue-guide", "The panel, for rescue teams"],

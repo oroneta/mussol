@@ -33,13 +33,13 @@ The same missions in the simulator, with three disasters of each kind. "With a l
 
 | | | 90 % of the map after | With a link |
 |---|---|---|---|
-| **Mine** | Fibre and relays | 198 to 207 s | 73 to 79 % |
-| | Relays, no fibre | 213 to 262 s | 43 to 52 % |
-| | Radio alone | 257 to 275 s | 36 to 37 % |
-| **District** | Fibre and relays | 174 to 183 s | 92 to 94 % |
-| | Relays, no fibre | 181 to 205 s | 83 to 87 % |
-| | Radio alone | 189 to 197 s | 83 to 87 % |
+| **Mine** | Fibre and relays | 217 to 263 s | 77 to 82 % |
+| | Relays, no fibre | 241 to 287 s | 44 to 49 % |
+| | Radio alone | 241 to 244 s | 33 to 48 % |
+| **District** | Fibre and relays | 179 to 181 s | 87 to 93 % |
+| | Relays, no fibre | 196 to 198 s | 80 to 85 % |
+| | Radio alone | 197 to 213 s | 82 to 85 % |
 
-In all 18 missions the swarm found every person, mapped 99 % or more of what can be reached, and brought its 40 minis home in 6 to 9 minutes.
+In all 18 missions the swarm found every person, mapped 99 % or more of what can be reached, and brought its 40 minis home in 6 to 10 minutes.
 
-Fibre makes the most difference in the mine, where radio does not get out through the rock. The reaches by radio are assumptions, and [Architecture](../../spec/ARCHITECTURE.md#links) has them all. To repeat it: `pnpm bench mine 1 3`.
+Fibre makes the most difference in the mine, where radio does not get out through the rock: the map takes about the same time, and nearly twice as many minis can talk while they make it. In the district the map also grows sooner. The reaches by radio are assumptions, and [Architecture](../../spec/ARCHITECTURE.md#links) has them all. To repeat it: `pnpm bench mine 1 3`.

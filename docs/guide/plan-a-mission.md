@@ -14,7 +14,9 @@ A checklist for the design of a mission. It uses calculated figures, so it helps
 
 ## 2. The meeting point
 
-Open ground outside the danger, where the team is. The minis land there, and every way in begins there.
+Open ground outside the danger, where the team is. The minis land there, and every way in begins there. Leave room for the cassettes and for the power that charges them.
+
+The Duc needs a short runway. It can be far from the site: the cassettes travel by car.
 
 ## 3. The Brancas
 
@@ -26,7 +28,7 @@ Count the way, not the straight line, and add a third for the corners. 300 m is 
 
 ## 5. The time
 
-The shortest flight is that of the Fil 1000, 17 minutes with 20 % kept. In the simulator, both sites are mapped well inside that time.
+The shortest flights are those of the Lidar and the Fils, 14 minutes with 20 % kept. In the simulator, both sites are mapped well inside that time.
 
 ## 6. The air
 
@@ -36,4 +38,4 @@ The shortest flight is that of the Fil 1000, 17 minutes with 20 % kept. In the s
 
 ## 7. After
 
-Count the minis at the meeting point. Collect the fibre, the Brancas and any mini that is down. Its place is in the **Black box**.
+Count the minis at the meeting point, and put them in their cassette. Collect the fibre, the Brancas and any mini that is down. Its place is in the **Black box**.

@@ -4,6 +4,7 @@
 |---|---|
 | **Alone** | A mini without a link. It keeps its map and carries it back |
 | **Branca** | The base on the ground where the fibres end. *Branch* in Valencian |
+| **Cassette** | The bay in one piece, with 36 cells. It charges the minis and takes them back on board |
 | **Cell** | The hole where a mini travels in the carrier |
 | **Claim** | The place that a mini has chosen. The others go elsewhere |
 | **Duc** | The carrier. *Eagle owl* in Valencian |

@@ -16,28 +16,28 @@
     "camera",
     "light"
    ],
-   "mass_g": 297,
-   "prop_in": 4,
-   "battery_wh": 36,
-   "hover_w": 53,
+   "mass_g": 182,
+   "prop_in": 3,
+   "battery_wh": 18,
+   "hover_w": 34,
    "electronics_w": 9,
-   "flight_min": 26,
+   "flight_min": 19,
    "speed_ms": 3,
    "folded_mm": [
-    185,
-    78,
-    74
+    154,
+    82,
+    76
    ],
    "parts": {
-    "frame": 38,
-    "motors": 38,
-    "propellers": 6,
-    "flight board": 14,
-    "computer and depth camera": 32,
-    "command radio": 5,
-    "wiring": 10,
-    "battery": 148,
-    "mesh radio": 6
+    "frame": 24,
+    "motors": 26,
+    "propellers": 4,
+    "flight board": 9,
+    "computer and depth camera": 26,
+    "command radio": 4,
+    "wiring": 6,
+    "battery": 78,
+    "mesh radio": 5
    }
   },
   {
@@ -55,29 +55,29 @@
     "depth camera",
     "microphone"
    ],
-   "mass_g": 309,
-   "prop_in": 4,
-   "battery_wh": 36,
-   "hover_w": 57,
+   "mass_g": 191,
+   "prop_in": 3,
+   "battery_wh": 18,
+   "hover_w": 37,
    "electronics_w": 10,
-   "flight_min": 24,
+   "flight_min": 17,
    "speed_ms": 2.5,
    "folded_mm": [
-    185,
-    78,
-    74
+    154,
+    82,
+    76
    ],
    "parts": {
-    "frame": 38,
-    "motors": 38,
-    "propellers": 6,
-    "flight board": 14,
-    "computer and depth camera": 32,
-    "command radio": 5,
-    "wiring": 10,
-    "battery": 148,
-    "mesh radio": 6,
-    "thermal camera": 12
+    "frame": 24,
+    "motors": 26,
+    "propellers": 4,
+    "flight board": 9,
+    "computer and depth camera": 26,
+    "command radio": 4,
+    "wiring": 6,
+    "battery": 78,
+    "mesh radio": 5,
+    "thermal camera": 9
    }
   },
   {
@@ -94,29 +94,29 @@
     "lidar",
     "camera"
    ],
-   "mass_g": 342,
-   "prop_in": 4,
-   "battery_wh": 36,
-   "hover_w": 66,
+   "mass_g": 214,
+   "prop_in": 3,
+   "battery_wh": 18,
+   "hover_w": 44,
    "electronics_w": 14,
-   "flight_min": 20,
+   "flight_min": 14,
    "speed_ms": 3,
    "folded_mm": [
-    185,
-    78,
-    74
+    154,
+    82,
+    84
    ],
    "parts": {
-    "frame": 38,
-    "motors": 38,
-    "propellers": 6,
-    "flight board": 14,
-    "computer and depth camera": 32,
-    "command radio": 5,
-    "wiring": 10,
-    "battery": 148,
-    "mesh radio": 6,
-    "solid state lidar": 45
+    "frame": 24,
+    "motors": 26,
+    "propellers": 4,
+    "flight board": 9,
+    "computer and depth camera": 26,
+    "command radio": 4,
+    "wiring": 6,
+    "battery": 78,
+    "mesh radio": 5,
+    "solid state lidar": 32
    }
   },
   {
@@ -132,29 +132,29 @@
    "sensors": [
     "depth camera"
    ],
-   "mass_g": 313,
-   "prop_in": 4,
-   "battery_wh": 36,
-   "hover_w": 58,
+   "mass_g": 192,
+   "prop_in": 3,
+   "battery_wh": 18,
+   "hover_w": 37,
    "electronics_w": 9,
-   "flight_min": 24,
+   "flight_min": 17,
    "speed_ms": 3,
    "folded_mm": [
-    185,
-    78,
-    74
+    158,
+    82,
+    76
    ],
    "parts": {
-    "frame": 38,
-    "motors": 38,
-    "propellers": 6,
-    "flight board": 14,
-    "computer and depth camera": 32,
-    "command radio": 5,
-    "wiring": 10,
-    "battery": 148,
-    "mesh radio, high power": 14,
-    "folding antenna": 8
+    "frame": 24,
+    "motors": 26,
+    "propellers": 4,
+    "flight board": 9,
+    "computer and depth camera": 26,
+    "command radio": 4,
+    "wiring": 6,
+    "battery": 78,
+    "mesh radio, high power": 10,
+    "folding antenna": 5
    }
   },
   {
@@ -173,31 +173,26 @@
     "camera",
     "light"
    ],
-   "mass_g": 341,
-   "prop_in": 4,
-   "battery_wh": 36,
-   "hover_w": 66,
+   "mass_g": 219,
+   "prop_in": 3,
+   "battery_wh": 18,
+   "hover_w": 45,
    "electronics_w": 10,
-   "flight_min": 21,
+   "flight_min": 14,
    "speed_ms": 2.5,
-   "folded_mm": [
-    185,
-    78,
-    74
-   ],
    "parts": {
-    "frame": 38,
-    "motors": 38,
-    "propellers": 6,
-    "flight board": 14,
-    "computer and depth camera": 32,
-    "command radio": 5,
-    "wiring": 10,
-    "battery": 148,
+    "frame": 24,
+    "motors": 26,
+    "propellers": 4,
+    "flight board": 9,
+    "computer and depth camera": 26,
+    "command radio": 4,
+    "wiring": 6,
+    "battery": 78,
     "fibre": 20,
-    "reel": 12,
-    "optical converter": 14,
-    "short range radio": 4
+    "reel": 9,
+    "optical converter": 10,
+    "short range radio": 3
    }
   },
   {
@@ -216,31 +211,26 @@
     "camera",
     "light"
    ],
-   "mass_g": 396,
-   "prop_in": 4,
-   "battery_wh": 36,
-   "hover_w": 82,
+   "mass_g": 312,
+   "prop_in": 3,
+   "battery_wh": 27,
+   "hover_w": 77,
    "electronics_w": 10,
-   "flight_min": 17,
+   "flight_min": 14,
    "speed_ms": 3,
-   "folded_mm": [
-    185,
-    78,
-    74
-   ],
    "parts": {
-    "frame": 38,
-    "motors": 38,
-    "propellers": 6,
-    "flight board": 14,
-    "computer and depth camera": 32,
-    "command radio": 5,
-    "wiring": 10,
-    "battery": 148,
+    "frame": 24,
+    "motors": 26,
+    "propellers": 4,
+    "flight board": 9,
+    "computer and depth camera": 26,
+    "command radio": 4,
+    "wiring": 6,
+    "battery": 117,
     "fibre": 67,
-    "reel": 20,
-    "optical converter": 14,
-    "short range radio": 4
+    "reel": 16,
+    "optical converter": 10,
+    "short range radio": 3
    }
   }
  ],
@@ -253,15 +243,15 @@
    "bay": "6 x 6",
    "brancas": 2,
    "fil_per_branca": 2,
-   "span_m": 3.8,
-   "wing_m2": 3.2,
-   "mass_kg": 54,
-   "load_kg": 17.6,
-   "fuel_kg": 9,
-   "stall_ms": 15,
-   "release_ms": 20,
-   "endurance_min": 51,
-   "thrust_n": 177
+   "span_m": 4.4,
+   "wing_m2": 4.05,
+   "mass_kg": 47,
+   "load_kg": 14.9,
+   "fuel_kg": 7,
+   "stall_ms": 14.3,
+   "release_ms": 19,
+   "endurance_min": 61,
+   "thrust_n": 114
   },
   {
    "code": "D240",
@@ -271,19 +261,30 @@
    "bay": "6 bays of 6 x 6",
    "brancas": 6,
    "fil_per_branca": 4,
-   "span_m": 8.4,
-   "wing_m2": 12.5,
-   "mass_kg": 254,
-   "load_kg": 91.3,
-   "fuel_kg": 42,
-   "stall_ms": 16.5,
-   "release_ms": 22,
-   "endurance_min": 81,
-   "thrust_n": 679
+   "span_m": 9.2,
+   "wing_m2": 17.7,
+   "mass_kg": 205,
+   "load_kg": 74.8,
+   "fuel_kg": 32,
+   "stall_ms": 14.3,
+   "release_ms": 19,
+   "endurance_min": 97,
+   "thrust_n": 430
   }
  ],
  "branca": {
   "name": "Branca",
   "mass_kg": 2.4
+ },
+ "cassette": {
+  "name": "Cassette",
+  "cells": 36,
+  "mass_kg": 2,
+  "full_kg": 9,
+  "size_mm": [
+   552,
+   516,
+   170
+  ]
  }
 }

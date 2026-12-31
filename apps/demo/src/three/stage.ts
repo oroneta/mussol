@@ -13,7 +13,7 @@ export class Stage {
   renderer: T.WebGLRenderer; scene = new T.Scene(); camera = new T.PerspectiveCamera(46, 1, 0.5, 2500); eye = new T.PerspectiveCamera(84, 16 / 9, 0.3, 300); controls: OrbitControls;
   site: SiteInfo | null = null; snap: Snap | null = null; picked: number | null = null; eyeOut: HTMLCanvasElement | null = null; onMarks: (m: Mark[]) => void = () => {}; onPick: (id: number | null) => void = () => {};
   private marks: { id: string; p: T.Vector3 }[] = []; private count = 0; private pos = new Float32Array(MAX * 3); private born = new Float32Array(MAX); private cloud: T.Points; private uniforms = { time: { value: 0 }, cut: { value: 999 }, low: { value: -14 }, high: { value: 22 }, size: { value: 1 }, solid: { value: 0 } };
-  private ship = duc(); private boxes: T.Group[] = []; private bodies = new Map<string, T.InstancedMesh>(); private halo: T.Points; private links: T.LineSegments; private ring: T.Mesh; private fibres = new T.Group(); private way: T.Mesh | null = null; private grid: T.Object3D | null = null;
+  private ship = duc(false, 1, true); private boxes: T.Group[] = []; private bodies = new Map<string, T.InstancedMesh>(); private halo: T.Points; private links: T.LineSegments; private ring: T.Mesh; private fibres = new T.Group(); private way: T.Mesh | null = null; private grid: T.Object3D | null = null;
   private seen = new Map<number, { p: T.Vector3; h: number }>(); private sizes = new ResizeObserver(() => this.resize()); private frame = 0; private clock = new T.Clock(); private flight: { from: T.Vector3; to: T.Vector3; a: T.Vector3; b: T.Vector3; u: number } | null = null; private view: View = "whole"; private down = { x: 0, y: 0 }; private eyeAt = 0;
   private box: HTMLElement;
 
@@ -35,7 +35,7 @@ export class Stage {
     for (const code of ["XS", "XT", "XL", "XR", "F3", "F10"]) { const colour = code[0] === "F" ? 0x00c2d7 : code === "XT" ? 0xffb547 : code === "XR" ? 0xe667b5 : 0xffffff, m = new T.InstancedMesh(tiny(code), new T.MeshStandardMaterial({ color: colour, emissive: colour, emissiveIntensity: 0.45, roughness: 0.5 }), 40); m.count = 0; m.frustumCulled = false; this.bodies.set(code, m); this.scene.add(m); }
     const hg = new T.BufferGeometry(); hg.setAttribute("position", new T.BufferAttribute(new Float32Array(120), 3)); hg.setAttribute("color", new T.BufferAttribute(new Float32Array(120), 3)); this.halo = new T.Points(hg, new T.PointsMaterial({ size: 7, sizeAttenuation: false, vertexColors: true, map: dot(), transparent: true, depthTest: false, depthWrite: false })); this.halo.frustumCulled = false; this.scene.add(this.halo);
     this.links = new T.LineSegments(new T.BufferGeometry().setAttribute("position", new T.BufferAttribute(new Float32Array(41 * 6), 3)), new T.LineBasicMaterial({ color: 0x8b7bff, transparent: true, opacity: 0.4, depthWrite: false })); this.links.frustumCulled = false; this.scene.add(this.links, this.fibres);
-    this.ring = new T.Mesh(new T.TorusGeometry(2.6, 0.16, 8, 48), new T.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true })); this.ring.visible = false; this.scene.add(this.ring); this.ship.scale.setScalar(7); this.scene.add(this.ship);
+    this.ring = new T.Mesh(new T.TorusGeometry(2.6, 0.16, 8, 48), new T.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true })); this.ring.visible = false; this.scene.add(this.ring); this.ship.scale.setScalar(5.2); this.scene.add(this.ship);
     this.controls = new OrbitControls(this.camera, r.domElement); Object.assign(this.controls, { enableDamping: true, dampingFactor: 0.08, maxDistance: 520, minDistance: 6, zoomSpeed: 0.8 });
     this.controls.addEventListener("start", () => { this.flight = null; if (this.view === "duc") this.view = "whole"; });
     r.domElement.addEventListener("pointerdown", (e) => { this.down = { x: e.clientX, y: e.clientY }; }); r.domElement.addEventListener("pointerup", (e) => { if (Math.hypot(e.clientX - this.down.x, e.clientY - this.down.y) < 5) this.pick(e); });
@@ -47,7 +47,7 @@ export class Stage {
     this.uniforms.low.value = -s.ground; this.uniforms.high.value = Math.max(10, top); if (this.grid) this.scene.remove(this.grid); for (const b of this.boxes) this.scene.remove(b);
     const g = new T.Group(), grid = new T.GridHelper(400, 40, 0x2a2930, 0x1b1a21); grid.position.y = -s.ground - 0.5; g.add(grid);
     const edge = new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(s.nx, s.ground + top + 4, s.ny)), new T.LineBasicMaterial({ color: 0x37353f })); edge.position.y = (top + 4 - s.ground) / 2; g.add(edge); this.grid = g; this.scene.add(g);
-    this.boxes = s.anchors.map(() => { const b = branca(); b.scale.setScalar(6); b.visible = false; this.scene.add(b); return b; }); this.go("whole", true);
+    this.boxes = s.anchors.map(() => { const b = branca(true); b.scale.setScalar(6); b.visible = false; this.scene.add(b); return b; }); this.go("whole", true);
   }
   addVoxels(at: Int32Array) {
     const s = this.site!, now = this.uniforms.time.value, from = this.count;
@@ -112,7 +112,7 @@ export class Stage {
 function dot() { const c = document.createElement("canvas"); c.width = c.height = 32; const g = c.getContext("2d")!; g.fillStyle = "#0c0b10"; g.beginPath(); g.arc(16, 16, 15, 0, 7); g.fill(); g.fillStyle = "#fff"; g.beginPath(); g.arc(16, 16, 10, 0, 7); g.fill(); return new T.CanvasTexture(c); }
 /** All the parts of a mini in one shape: forty of them cost six draws. */
 function tiny(code: string) {
-  const g = mini(code, 1), pos: number[] = []; g.updateMatrixWorld(true);
+  const g = mini(code, 1, true), pos: number[] = []; g.updateMatrixWorld(true);
   g.traverse((x) => { if (!(x instanceof T.Mesh) || x.geometry instanceof T.TubeGeometry) return; const q = x.geometry.index ? x.geometry.toNonIndexed() : x.geometry.clone(); q.applyMatrix4(x.matrixWorld); pos.push(...q.getAttribute("position").array); });
   const out = new T.BufferGeometry(); out.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); out.computeVertexNormals(); return out;
 }

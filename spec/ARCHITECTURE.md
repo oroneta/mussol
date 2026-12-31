@@ -26,6 +26,7 @@ Branca ══fibre══ Fil ──radio──────── Xot
 | **Xot** | Minis with radio: Scout, Thermal, Lidar, Relay | `minis`, codes `XS` `XT` `XL` `XR` |
 | **Fil** | Minis with optical fibre: 300 and 1000 | `minis`, codes `F3` `F10` |
 | **Branca** | The base on the ground where the fibres end | `branca` |
+| **Cassette** | The bay in one piece, 36 cells. The minis go back on board in it | `cassette` |
 
 `tools/size.mjs` writes `fleet.json`. The engine, the panel and the documentation read it, so a figure has one home.
 
@@ -67,6 +68,12 @@ The reaches by radio are assumed, in `RADIO` in `packages/engine/src/mission.ts`
 A mini that has been alone for 45 s carries its map back until it finds a link. A cut fibre makes a Fil go on by radio.
 
 **Command radio.** The design keeps 5 g in every mini for a separate command radio, planned on [ARIS](https://github.com/aris-radio) as in Oroneta. It takes short orders such as Return, not the map. The engine takes for granted that Return is heard by all.
+
+## Release and recovery
+
+The minis leave in the air, and land at the meeting point. They go back on board in a cassette, on the ground. The Duc never catches a mini in flight. The steps are in [Release and recovery](../docs/guide/release-and-recovery.md).
+
+The body of the minis is the Micro of Oroneta, made smaller. `tools/micro.mjs` takes its outside from the model of the Micro.
 
 ## The demo
 

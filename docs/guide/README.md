@@ -1,6 +1,6 @@
 # Mussol documentation
 
-Mussol maps a disaster with a swarm. A carrier shaped like a jet releases 40 mini drones in the air, they go into every corner by themselves, and a rescue team sees one map with possible people and the way in to each.
+Mussol maps a disaster with a swarm. A carrier shaped like a flying wing releases 40 mini drones in the air, they go into every corner by themselves, and a rescue team sees one map with possible people and the way in to each.
 
 ![The map of a collapsed district as the minis build it](../images/operations.jpg)
 
@@ -10,6 +10,7 @@ Mussol maps a disaster with a swarm. A carrier shaped like a jet releases 40 min
 |---|---|
 | Understand it in five minutes | [How it works](how-it-works.md) |
 | Compare the carriers and the minis | [Aircraft](aircraft.md) |
+| Know how the minis leave, and how they come back | [Release and recovery](release-and-recovery.md) |
 | Know why some minis pull a fibre | [Fibre and radio](fibre-and-radio.md) |
 | Know how 40 drones share the work | [The swarm](swarm.md) |
 | Lead a rescue with the panel | [The panel, for rescue teams](rescue-guide.md) |

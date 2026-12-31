@@ -8,6 +8,7 @@
 | **Xot** | Minis that talk by radio, from one to the next |
 | **Fil** | Minis that unroll an optical fibre behind them |
 | **Branca** | A base on the ground where the fibres end |
+| **Cassette** | The bay in one piece. The minis go back on board in it |
 | **The panel** | The map, the possible people and the orders, in the browser |
 
 ## A mission, step by step
@@ -16,7 +17,7 @@
 2. **Release.** It opens its cells one by one. Each mini falls, unfolds its arms and flies. The Brancas go down with their Fils.
 3. **Search.** The minis go in. Each one chooses the place that adds the most map, and tells the others.
 4. **People.** Warmth or a shape makes a possible person. More minis pass by to be sure. **A person decides.**
-5. **Return.** When there is nothing new to reach, everybody flies to the meeting point.
+5. **Return.** When there is nothing new to reach, everybody flies to the meeting point. The team puts the minis in a cassette, and the Duc can take off with them again: [Release and recovery](release-and-recovery.md).
 
 ![Possible person: who saw it, how sure they are, and the way in](../images/person.jpg)
 
