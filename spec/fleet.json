@@ -251,7 +251,9 @@
    "stall_ms": 14.3,
    "release_ms": 19,
    "endurance_min": 61,
-   "thrust_n": 114
+   "thrust_n": 114,
+   "takeoff_m": 88,
+   "landing_m": 70
   },
   {
    "code": "D240",
@@ -269,7 +271,9 @@
    "stall_ms": 14.3,
    "release_ms": 19,
    "endurance_min": 97,
-   "thrust_n": 430
+   "thrust_n": 430,
+   "takeoff_m": 106,
+   "landing_m": 70
   }
  ],
  "branca": {

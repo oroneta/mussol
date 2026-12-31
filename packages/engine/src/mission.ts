@@ -6,7 +6,9 @@ export type Mini = (typeof FLEET)["minis"][number];
 export const MINIS: Mini[] = FLEET.minis;
 export const CARRIERS = FLEET.carriers;
 export type State = "cell" | "falling" | "exploring" | "carrying" | "posting" | "post" | "returning" | "home" | "down";
-export type Phase = "ready" | "survey" | "release" | "search" | "return" | "done";
+export type Phase = "ready" | "survey" | "release" | "search" | "return" | "recovery" | "done";
+/** After the last mini: the Duc lands, its empty cassette goes out, a charged one goes in, and it takes off. `u` is how much of the step is done. */
+export interface Recovery { step: "landing" | "out" | "in" | "takeoff"; u: number; packed: number; toPack: number; change: boolean }
 export interface Drone {
   id: number; code: string; name: string; model: Mini; state: State;
   p: Vec; v: Vec; battery: number; released: number;
@@ -14,7 +16,7 @@ export interface Drone {
   map: Uint8Array | null; pending: number[]; looks: number[]; seen: { warm: number; confidence: number }[];
   linked: boolean; hops: number; via: number; heard: number; heardAt: Vec;
   path: number[]; goal: number; claim: number; thinkAt: number; tries: number; waited: number; flown: number; homeFlown: number; homeDist: number;
-  branca: number; fibre: number; fibreOk: boolean; line: Vec[]; careful: number; voxels: number; spin: number;
+  branca: number; fibre: number; fibreOk: boolean; line: Vec[]; careful: number; voxels: number; spin: number; packed: boolean;
 }
 export interface Branca { id: number; p: Vec; state: "aboard" | "falling" | "down"; docked: number[]; next: number }
 export interface Find { id: number; warm: number; pos: Vec; confidence: number; by: number; at: number; seenBy: number[]; verdict: "open" | "person" | "nothing"; place: string }
@@ -28,6 +30,8 @@ export const RADIO = { wall: 9, mini: 45, relay: 75, branca: 70, carrier: 170 };
 const ALONE = 45;
 /** Fewer unknown faces than this in a block are not worth a visit. */
 const WORTH = 5;
+/** Seconds that the team needs, with two people. ASSUMED: to be measured. */
+const TEAM = { fold: 3, out: 20, in: 25 };
 const RESERVE = 75, POST_POWER = 0.08, GAP = 1;
 const MIX = ["XS", "XS", "XT", "XS", "XL", "XS", "XS", "XR", "XT"];
 
@@ -37,10 +41,11 @@ export class Mission {
   /** The map of all: 0 unknown, 1 free, 2 solid. */
   team: Uint8Array; fresh: number[] = [];
   carrier = { p: [-400, 0, 0] as Vec, heading: 0, bank: 0, on: false, gone: false, passes: 0 };
+  recovery: Recovery | null = null; backAt = 0; runway: { from: Vec; to: Vec; stop: Vec };
   known = 0; total = 0; levels: { z: number; known: number; total: number }[] = [];
   history: { t: number; coverage: number; linked: number; air: number }[] = [];
   jammed = false; closest = Infinity; thinking = 0; top: number;
-  private surface: Uint8Array; private r: Random; private dirs: Vec[] = []; private route: { p: Vec; s: number }[] = []; private release: number[] = [];
+  private surface: Uint8Array; private r: Random; private dirs: Vec[] = []; private route: { p: Vec; s: number }[] = []; private down: { p: Vec; s: number }[] = []; private ran = 0; private pace = 0; private packAt = 0; private release: number[] = [];
   private stamp: Int32Array; private from: Int32Array; private dist: Int32Array; private queue: Int32Array; private mark = 0; private swept: Uint8Array; private seen = 0;
   private linkAt = 0; private noteAt = 0; private dropAt = 0; private halted = false; private homeField: Int32Array; private homeNext = 0; private spots = new Map<number, { i: number; gain: number }>(); private blind = new Map<number, { i: number; gain: number }>(); private spotsAt = 0; private barred = new Map<number, number>(); private edge: Uint8Array;
   /** Places near enough of a camera to see a person, and the height of the roof over each column. */
@@ -52,7 +57,7 @@ export class Mission {
     this.r = random(this.options.seed * 7919 + 1); this.team = new Uint8Array(n); this.surface = new Uint8Array(n); this.swept = new Uint8Array(w.nx * w.ny);
     this.stamp = new Int32Array(n); this.from = new Int32Array(n); this.dist = new Int32Array(n); this.queue = new Int32Array(n); this.homeField = new Int32Array(n);
     this.top = Math.min(w.nz - 1, Math.max(...w.places.map((p) => p.top)) + 5);
-    const ok = reach(w, w.rally), layer = w.nx * w.ny;
+    const ok = reach(w, w.rally), layer = w.nx * w.ny, ry = w.ny / 2 - 95, cx = w.nx / 2; this.runway = { from: [cx - 60, ry, w.ground], to: [cx + 140, ry, w.ground], stop: [cx - 40 + CARRIERS[0].landing_m, ry, w.ground] };
     // Unknown neighbours of each voxel in the map of all, kept up to date; and the voxels at the limits, which need care
     this.looked = new Uint8Array(n); this.sky = new Int16Array(layer); this.edge = new Uint8Array(n); this.rim = new Uint8Array(n);
     for (let i = 0; i < n; i++) { const x = i % w.nx, y = Math.floor(i / w.nx) % w.ny, z = Math.floor(i / layer); if (!x || !y || !z || x === w.nx - 1 || y === w.ny - 1 || z >= this.top) this.rim[i] = 1; this.edge[i] = this.rim[i] ? this.unknownAround(this.team, i) : 6; }
@@ -63,7 +68,7 @@ export class Mission {
     const count: Record<string, number> = {};
     const add = (code: string, branca = -1) => {
       const model = MINIS.find((m) => m.code === code)!, k = (count[code] = (count[code] ?? 0) + 1), id = this.drones.length;
-      this.drones.push({ id, code, name: `${model.name.replace("Xot ", "")} ${k}`, model, state: "cell", p: [0, 0, 0], v: [0, 0, 0], battery: 1, released: 0, map: null, pending: [], looks: [], seen: [], linked: false, hops: 0, via: -1, heard: 0, heardAt: [0, 0, 0], path: [], goal: -1, claim: -1, thinkAt: 0, tries: 0, waited: 0, flown: 0, homeFlown: 0, homeDist: 0, branca, fibre: 0, fibreOk: !!model.fibre_m, line: [], careful: 0, voxels: 0, spin: id * 37 });
+      this.drones.push({ id, code, name: `${model.name.replace("Xot ", "")} ${k}`, model, state: "cell", p: [0, 0, 0], v: [0, 0, 0], battery: 1, released: 0, map: null, pending: [], looks: [], seen: [], linked: false, hops: 0, via: -1, heard: 0, heardAt: [0, 0, 0], path: [], goal: -1, claim: -1, thinkAt: 0, tries: 0, waited: 0, flown: 0, homeFlown: 0, homeDist: 0, branca, fibre: 0, fibreOk: !!model.fibre_m, line: [], careful: 0, voxels: 0, spin: id * 37, packed: false });
       return id;
     };
     for (let i = 0; i < CARRIERS[0].cells; i++) { const c = MIX[i % MIX.length]; add(c === "XR" && !this.options.relays ? "XS" : c); }
@@ -73,7 +78,7 @@ export class Mission {
 
   /* ---------- Orders of a person ---------- */
   start() { if (this.phase !== "ready") return; this.phase = "survey"; this.say("info", "Duc 40 on approach, with 40 minis on board"); }
-  recall() { this.halted = true; for (const d of this.drones) this.bringHome(d); if (this.phase !== "done" && this.phase !== "ready") { this.phase = "return"; this.say("warn", "Return all: every mini goes to the meeting point"); } }
+  recall() { this.halted = true; for (const d of this.drones) this.bringHome(d); if (!["done", "ready", "recovery"].includes(this.phase)) { this.phase = "return"; this.say("warn", "Return all: every mini goes to the meeting point"); } }
   recallOne(id: number) { const d = this.drones[id]; if (d && ["exploring", "carrying", "posting", "post"].includes(d.state)) { this.bringHome(d); this.say("info", `${d.name} goes back to the meeting point`); } }
   cutFibre(id?: number) {
     const d = id === undefined ? this.drones.filter((x) => x.fibreOk && x.branca >= 0 && x.fibre > 10 && !["home", "down", "cell"].includes(x.state)).sort((a, b) => b.fibre - a.fibre)[0] : this.drones[id];
@@ -113,14 +118,14 @@ export class Mission {
     for (const d of this.drones) this.move(d, dt);
     if (this.t >= this.linkAt) { this.linkAt = this.t + 1; this.links(); }
     if (this.t >= this.homeNext && this.team[this.index(...this.world.rally)]) { this.homeNext = this.t + 6; const f = this.homeField; this.flood(this.team, this.index(...this.world.rally), (i, e) => { f[i] = e; return false; }); }
-    if (this.t >= this.noteAt) { this.noteAt = this.t + 5; this.history.push({ t: Math.round(this.t), coverage: this.coverage, linked: this.count((d) => d.linked && this.isUp(d)), air: this.count((d) => this.isUp(d)) }); }
+    if (this.t >= this.noteAt && this.phase !== "recovery") { this.noteAt = this.t + 5; this.history.push({ t: Math.round(this.t), coverage: this.coverage, linked: this.count((d) => d.linked && this.isUp(d)), air: this.count((d) => this.isUp(d)) }); }
     const out = this.count((d) => d.state !== "cell"), working = this.count((d) => ["cell", "falling", "exploring", "carrying", "posting"].includes(d.state));
     if (this.phase === "survey" && out) this.phase = "release";
     if (this.phase === "release" && out === this.drones.length) { this.phase = "search"; this.say("info", "Every mini is out. Duc 40 circles above and carries the radio"); }
     if (this.phase === "search" && !working) { this.phase = "return"; this.say("info", "Nothing new to reach. The posts come back too"); }
     if (this.phase === "return") {
       if (this.halted || !working) for (const d of this.drones) if (d.state === "post") this.bringHome(d);
-      if (!this.drones.some((d) => !["home", "down", "cell"].includes(d.state))) { this.phase = "done"; this.links(); this.history.push({ t: Math.round(this.t), coverage: this.coverage, linked: 0, air: 0 }); this.say("ok", `Mission complete: ${Math.round(this.coverage * 100)} % of what can be reached is on the map`); }
+      if (!this.drones.some((d) => !["home", "down", "cell"].includes(d.state))) { this.phase = "recovery"; this.backAt = this.t; this.links(); this.history.push({ t: Math.round(this.t), coverage: this.coverage, linked: 0, air: 0 }); this.say("ok", `${this.count((d) => d.state === "down") ? "Every mini that can fly is back" : "Every mini is back"}: ${Math.round(this.coverage * 100)} % of what can be reached is on the map`); this.comeDown(); }
     }
   }
   get coverage() { return this.known / this.total; }
@@ -155,12 +160,13 @@ export class Mission {
     // The minis leave only over the site, once it has been seen from above. The cells go one by one.
     this.release = this.drones.filter((d) => d.branca < 0).map((d) => d.id);
   }
-  private along(s: number): Vec { let a = 0, b = this.route.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (this.route[m].s <= s) a = m; else b = m; } const A = this.route[a], B = this.route[b], u = Math.max(0, Math.min(1, (s - A.s) / (B.s - A.s || 1))); return [A.p[0] + (B.p[0] - A.p[0]) * u, A.p[1] + (B.p[1] - A.p[1]) * u, A.p[2]]; }
+  private along(s: number, route = this.route): Vec { let a = 0, b = route.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (route[m].s <= s) a = m; else b = m; } const A = route[a], B = route[b], u = Math.max(0, Math.min(1, (s - A.s) / (B.s - A.s || 1))); return [A.p[0] + (B.p[0] - A.p[0]) * u, A.p[1] + (B.p[1] - A.p[1]) * u, A.p[2] + (B.p[2] - A.p[2]) * u]; }
+  private pose(p: Vec, q: Vec, speed: number, dt: number) { const c = this.carrier, h = Math.atan2(q[1] - p[1], q[0] - p[0]), turn = Math.atan2(Math.sin(h - c.heading), Math.cos(h - c.heading)); c.p = p; c.heading = h; c.bank += (Math.max(-0.7, Math.min(0.7, Math.atan((speed * turn) / dt / 9.81))) - c.bank) * Math.min(1, dt * 1.5); }
   private fly(dt: number) {
     const c = this.carrier, speed = CARRIERS[0].release_ms, { nx, ny } = this.world;
-    if (this.phase === "return" && !this.release.length && this.count((d) => this.isUp(d)) < 1) c.gone = true;
+    if (this.recovery) return this.recover(dt);
     const s = this.t * speed, p = this.along(s), q = this.along(s + 4), h = Math.atan2(q[1] - p[1], q[0] - p[0]), turn = Math.atan2(Math.sin(h - c.heading), Math.cos(h - c.heading));
-    c.p = p; c.heading = h; c.bank += (Math.max(-0.7, Math.min(0.7, Math.atan((speed * turn) / dt / 9.81))) - c.bank) * Math.min(1, dt * 1.5);
+    void turn; this.pose(p, q, speed, dt);
     const over = p[0] > 4 && p[0] < nx - 4 && p[1] > 0 && p[1] < ny;
     if (p[0] > -60 && !c.on) { c.on = true; this.say("info", "Duc 40 over the site: streets and roofs first, with its own lidar"); }
     if (c.on && this.carrier.passes < 4000) {
@@ -171,18 +177,47 @@ export class Mission {
       }
     }
     // Brancas on the second pass, minis from the third on
-    for (const b of this.brancas) if (b.state === "aboard" && over && this.seen === this.swept.length ) { const a = this.world.anchors[b.id]; if (Math.hypot(p[0] - a[0], p[1] - a[1]) < 45) { b.state = "falling"; b.p = [...p]; this.say("info", `Branca ${b.id + 1} released, with ${b.docked.length} minis on it`); } }
-    if (over && this.release.length && this.t >= this.dropAt && this.seen === this.swept.length) {
+    for (const b of this.brancas) if (b.state === "aboard" && !this.halted && over && this.seen === this.swept.length ) { const a = this.world.anchors[b.id]; if (Math.hypot(p[0] - a[0], p[1] - a[1]) < 45) { b.state = "falling"; b.p = [...p]; this.say("info", `Branca ${b.id + 1} released, with ${b.docked.length} minis on it`); } }
+    if (over && !this.halted && this.release.length && this.t >= this.dropAt && this.seen === this.swept.length) {
       const d = this.drones[this.release.shift()!]; this.dropAt = this.t + 0.5; d.state = "falling"; d.released = this.t; d.p = [p[0], p[1], p[2] - 1]; d.v = [Math.cos(h) * speed, Math.sin(h) * speed, -3];
       if (this.release.length === CARRIERS[0].cells - 1) this.say("info", "First cell open. One mini every half second");
     }
   }
+  /** The way down: one last turn around the site, lower and lower, and straight on to the runway. */
+  private comeDown() {
+    const { nx, ny, ground } = this.world, c = this.carrier, cx = nx / 2, cy = ny / 2, a1 = Math.atan2(c.p[1] - cy, c.p[0] - cx) + 0.7, all = Math.PI * 2, soft = (u: number) => u * u * (3 - 2 * u), pts: Vec[] = [];
+    let turn = (((-Math.PI / 2 - a1) % all) + all) % all; if (turn < 5.2) turn += all;
+    const from = [cx + 120 * Math.cos(a1), cy + 120 * Math.sin(a1)], far = Math.hypot(from[0] - c.p[0], from[1] - c.p[1]) * 1.2, t0 = [Math.cos(c.heading) * far, Math.sin(c.heading) * far], t1 = [-Math.sin(a1) * far, Math.cos(a1) * far];
+    for (let i = 0; i < 24; i++) { const u = i / 24, k = u ** 3, q = u * u, at = (n: 0 | 1) => (2 * k - 3 * q + 1) * c.p[n] + (k - 2 * q + u) * t0[n] + (3 * q - 2 * k) * from[n] + (k - q) * t1[n]; pts.push([at(0), at(1), 0]); }
+    for (let i = 0; i <= 120; i++) { const u = i / 120, a = a1 + turn * u, R = 120 - 25 * soft(u); pts.push([cx - 90 * soft(u) + R * Math.cos(a), cy + R * Math.sin(a), 0]); }
+    const { stop } = this.runway; pts.push([cx - 40, stop[1], 0], [...stop]);
+    let s = 0; this.down = pts.map((p, i) => { if (i) s += Math.hypot(p[0] - pts[i - 1][0], p[1] - pts[i - 1][1]); return { p, s }; });
+    const touch = this.down.at(-2)!.s, high = c.p[2] - ground; for (const x of this.down) x.p[2] = ground + high * Math.max(0, 1 - x.s / touch);
+    const radio = this.drones.filter((d) => d.state === "home" && d.model.link === "radio").length, change = this.count((d) => d.state !== "cell") > 0;
+    this.recovery = { step: "landing", u: 0, packed: 0, toPack: radio, change }; this.ran = 0; this.packAt = this.t + 4; this.say("info", radio ? "Duc 40 comes down to land. The team folds the minis into a cassette" : "Duc 40 comes down to land");
+  }
+  private recover(dt: number) {
+    const r = this.recovery!, C = CARRIERS[0], { stop } = this.runway;
+    if (r.packed < r.toPack && this.t >= this.packAt) { this.packAt = this.t + TEAM.fold; this.drones.find((d) => d.state === "home" && !d.packed && d.model.link === "radio")!.packed = true; if (++r.packed === r.toPack) this.say("ok", `${r.packed} minis are in their cassette. It charges them for the next flight`); }
+    if (r.step === "landing") {
+      const all = this.down.at(-1)!.s, left = all - this.ran, v = Math.min(C.release_ms, Math.sqrt((C.release_ms ** 2 / C.landing_m) * Math.max(0, left)));
+      this.ran = Math.min(all, this.ran + Math.max(0.4, v) * dt); r.u = this.ran / all; if (this.ran < all - 0.5) return this.pose(this.along(this.ran, this.down), this.along(Math.min(all, this.ran + 4), this.down), v, dt);
+      this.carrier.p = [...stop]; this.carrier.heading = 0; this.carrier.bank = 0; if (!r.change) return this.finish("Mission complete. Duc 40 is on the ground, with its minis on board");
+      r.step = "out"; r.u = 0; this.say("info", "Duc 40 is on the ground. The used cassette comes out"); return;
+    }
+    if (r.step === "out") { r.u += dt / TEAM.out; if (r.u >= 1) { r.step = "in"; r.u = 0; this.say("info", `A cassette with ${C.cells} charged minis goes in`); } return; }
+    if (r.step === "in") { r.u += dt / TEAM.in; if (r.u >= 1) { r.step = "takeoff"; r.u = 0; this.ran = 0; this.pace = 0; this.say("ok", "The cassette is in. Duc 40 takes off again"); } return; }
+    this.pace = Math.min(C.release_ms, this.pace + (C.release_ms ** 2 / 2 / C.takeoff_m) * dt); this.ran += this.pace * dt; r.u = Math.min(1, this.ran / 420);
+    const at = (s: number): Vec => [stop[0] + s, stop[1], stop[2] + Math.max(0, s - C.takeoff_m) * 0.15]; this.pose(at(this.ran), at(this.ran + 4), this.pace, dt);
+    if (r.u === 1 && r.packed === r.toPack) this.finish(`Mission complete. Duc 40 is ready for the next site, with ${C.cells} minis on board`);
+  }
+  private finish(text: string) { if (this.recovery!.change) this.carrier.gone = true; this.phase = "done"; this.say("ok", text); }
   private moveBranca(b: Branca, dt: number) {
     const a = this.world.anchors[b.id];
     if (b.state === "falling") {
       const down = 7 * dt, left = b.p[2] - a[2]; b.p = [b.p[0] + (a[0] - b.p[0]) * Math.min(1, dt * 0.5), b.p[1] + (a[1] - b.p[1]) * Math.min(1, dt * 0.5), Math.max(a[2], b.p[2] - down)];
       if (left <= down) { b.p = [...a]; b.state = "down"; b.next = this.t + 3; this.say("ok", `Branca ${b.id + 1} is down. It holds the end of the fibres`); }
-    } else if (b.state === "down" && b.docked.length && this.t >= b.next && !this.near(this.drones[b.docked[0]], [a[0], a[1], a[2] + 1])) {
+    } else if (b.state === "down" && !this.halted && b.docked.length && this.t >= b.next && !this.near(this.drones[b.docked[0]], [a[0], a[1], a[2] + 1])) {
       const d = this.drones[b.docked.shift()!]; b.next = this.t + 6; d.p = [a[0], a[1], a[2] + 1]; d.released = this.t; d.line = [[...a]]; this.begin(d);
     }
   }
@@ -346,7 +381,7 @@ export class Mission {
     const asks = this.drones.filter((o) => o.map && !o.linked && this.isUp(o) && this.t - o.heard > 12 && posts.every((p) => Math.hypot(p[0] - o.heardAt[0], p[1] - o.heardAt[1], (p[2] - o.heardAt[2]) * 2) > 16)).sort((a, b) => a.heard - b.heard);
     return asks.length ? this.index(...asks[0].heardAt) : -1;
   }
-  private begin(d: Drone) { d.state = "exploring"; d.map = this.team.slice(); d.heard = this.t; d.heardAt = [...d.p]; d.thinkAt = this.t; }
+  private begin(d: Drone) { d.state = "exploring"; d.map = this.team.slice(); d.heard = this.t; d.heardAt = [...d.p]; d.thinkAt = this.t; if (this.halted) this.bringHome(d); }
   private bringHome(d: Drone) {
     if (!["exploring", "carrying", "posting", "post"].includes(d.state)) return;
     d.state = "returning"; d.claim = -1; d.tries = 0; d.path = this.route2(d.map!, this.index(...d.p), this.index(...this.world.rally));

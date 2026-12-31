@@ -34,7 +34,7 @@ export function App() {
         <header className="topbar">
           <div className="crumb"><small><Icon name="home" size={14} /> / {site.name} <span className="simulated">Simulated</span></small><h1>{here.name}</h1></div>
           <div className="mission"><Fig label="Phase">{PHASE[snap.phase]}</Fig><Fig label="In the air" unit={`/${snap.minis.length}`}>{up}</Fig><Fig label="On the map">{pct(snap.coverage)}</Fig><Fig label="To decide" tone={open ? "bad" : ""}>{open}</Fig></div>
-          <div className="facts"><time>{clock(snap.t)}</time><button type="button" className="recall" disabled={!moving || snap.phase === "return"} onClick={() => send({ kind: "recall" })}><Icon name="undo" />Return all</button></div>
+          <div className="facts"><time>{clock(snap.t)}</time><button type="button" className="recall" disabled={!moving || ["return", "recovery"].includes(snap.phase)} onClick={() => send({ kind: "recall" })}><Icon name="undo" />Return all</button></div>
         </header>
         <main id="content" tabIndex={-1}><Page /></main>
         <TryIt />

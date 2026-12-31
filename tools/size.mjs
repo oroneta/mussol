@@ -42,7 +42,9 @@ const carriers = CARRIERS.map((c) => {
   const empty = mtow - load, stall = (m) => Math.sqrt((2 * m * G) / (RHO * c.wing_m2 * CLMAX));
   // Fuel: 85 % is for the mission. The mass falls once the minis are out.
   const burn = (m) => c.tsfc * ((m * G) / c.ld), out = burn(mtow), back = burn(empty - c.fuel / 2);
-  return { code: c.code, name: c.name, minis: c.cells + c.brancas * c.perBranca, cells: c.cells, bay: c.bay, brancas: c.brancas, fil_per_branca: c.perBranca, span_m: c.span_m, wing_m2: c.wing_m2, mass_kg: Math.round(mtow), load_kg: +load.toFixed(1), fuel_kg: c.fuel, stall_ms: +stall(mtow).toFixed(1), release_ms: Math.ceil(stall(mtow) * 1.3), endurance_min: Math.floor((c.fuel * 0.85 * 60) / ((out + back) / 2)), thrust_n: Math.round(((mtow * G) / c.ld) * 3) };
+  // On the runway: thrust less the friction of the wheels to take off, and the brakes to stop. It leaves the ground at the speed of release
+  const v = Math.ceil(stall(mtow) * 1.3), push = ((mtow * G) / c.ld) * 3, roll = (a) => Math.ceil(v ** 2 / 2 / a);
+  return { code: c.code, name: c.name, minis: c.cells + c.brancas * c.perBranca, cells: c.cells, bay: c.bay, brancas: c.brancas, fil_per_branca: c.perBranca, span_m: c.span_m, wing_m2: c.wing_m2, mass_kg: Math.round(mtow), load_kg: +load.toFixed(1), fuel_kg: c.fuel, stall_ms: +stall(mtow).toFixed(1), release_ms: Math.ceil(stall(mtow) * 1.3), endurance_min: Math.floor((c.fuel * 0.85 * 60) / ((out + back) / 2)), thrust_n: Math.round(push), takeoff_m: roll(push / mtow - 0.04 * G), landing_m: roll(2.6) };
 });
 
 const fleet = { _: "Written by tools/size.mjs. Calculated, not measured.", minis, carriers, branca: { name: "Branca", mass_kg: BRANCA }, cassette: { name: "Cassette", cells: 36, mass_kg: CASSETTE, full_kg: +(CASSETTE + 36 * mini).toFixed(1), size_mm: [552, 516, 170] } };
@@ -88,12 +90,15 @@ ${row("Stall speed, full", carriers.map((c) => `${c.stall_ms} m/s`))}
 ${row("Speed at release", carriers.map((c) => `${c.release_ms} m/s`))}
 ${row("Time in the air", carriers.map((c) => `**${c.endurance_min} min**`))}
 ${row("Thrust to install", carriers.map((c) => `${c.thrust_n} N`))}
+${row("Run to take off, full", carriers.map((c) => `${c.takeoff_m} m`))}
+${row("Run to stop", carriers.map((c) => `${c.landing_m} m`))}
 
 ### Method
 
 - Weight build-up: structure is ${STRUCTURE * 100} % of the take-off mass. Load uses the average radio mini, ${(mini * 1000).toFixed(0)} g, the average Fil, ${(fil * 1000).toFixed(0)} g, Brancas of ${BRANCA} kg and cassettes of ${CASSETTE} kg.
 - Release at 1.3 times the stall speed. Largest lift coefficient ${CLMAX}.
 - Drag from lift over drag (${CARRIERS.map((c) => `${c.name}: ${c.ld}`).join(", ")}), fuel from the thrust-specific consumption of small turbines at part load (${CARRIERS.map((c) => `${c.tsfc} kg/N/h`).join(", ")}). 15 % of the fuel is kept.
+- On the runway: level asphalt without wind, wheel friction of 0.04, and brakes of 2.6 m/s². ASSUMED, to be measured.
 - Assumed: figure of merit, efficiency, structure share, lift over drag, consumption, mass of the Branca and of the cassette.
 `);
 console.table(minis.map(({ name, mass_g, hover_w, flight_min }) => ({ name, mass_g, hover_w, flight_min }))); console.table(carriers);

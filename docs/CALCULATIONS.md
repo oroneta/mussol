@@ -55,10 +55,13 @@ Written by `tools/size.mjs`. Change the numbers there and run `pnpm size`. Masse
 | Speed at release | 19 m/s | 19 m/s |
 | Time in the air | **61 min** | **97 min** |
 | Thrust to install | 114 N | 430 N |
+| Run to take off, full | 88 m | 106 m |
+| Run to stop | 70 m | 70 m |
 
 ### Method
 
 - Weight build-up: structure is 38 % of the take-off mass. Load uses the average radio mini, 195 g, the average Fil, 266 g, Brancas of 2.4 kg and cassettes of 2 kg.
 - Release at 1.3 times the stall speed. Largest lift coefficient 0.9.
 - Drag from lift over drag (Duc 40: 12, Duc 240: 14), fuel from the thrust-specific consumption of small turbines at part load (0.19 kg/N/h, 0.15 kg/N/h). 15 % of the fuel is kept.
+- On the runway: level asphalt without wind, wheel friction of 0.04, and brakes of 2.6 m/s². ASSUMED, to be measured.
 - Assumed: figure of merit, efficiency, structure share, lift over drag, consumption, mass of the Branca and of the cassette.

@@ -71,7 +71,7 @@ A mini that has been alone for 45 s carries its map back until it finds a link. 
 
 ## Release and recovery
 
-The minis leave in the air, and land at the meeting point. They go back on board in a cassette, on the ground. The Duc never catches a mini in flight. The steps are in [Release and recovery](../docs/guide/release-and-recovery.md).
+The minis leave in the air, and land at the meeting point. They go back on board in a cassette, on the ground. The Duc never catches a mini in flight. In the engine it is the phase `recovery`, with four steps: `landing`, `out`, `in` and `takeoff`. The steps are in [Release and recovery](../docs/guide/release-and-recovery.md).
 
 The body of the minis is the Micro of Oroneta, made smaller. `tools/micro.mjs` takes its outside from the model of the Micro.
 

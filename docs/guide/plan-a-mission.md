@@ -16,7 +16,7 @@ A checklist for the design of a mission. It uses calculated figures, so it helps
 
 Open ground outside the danger, where the team is. The minis land there, and every way in begins there. Leave room for the cassettes and for the power that charges them.
 
-The Duc needs a short runway. It can be far from the site: the cassettes travel by car.
+The Duc needs a runway. A Duc 40 runs 88 m to take off and 70 m to stop, so look for 200 m. It can be far from the site: the cassettes travel by car.
 
 ## 3. The Brancas
 

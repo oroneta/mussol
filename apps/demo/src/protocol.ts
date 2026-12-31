@@ -1,8 +1,8 @@
-import type { Event, Find, Phase, SiteId, State, Vec, World } from "@mussol/engine";
-export interface SiteInfo { id: SiteId; name: string; brief: string; nx: number; ny: number; nz: number; ground: number; rally: Vec; anchors: Vec[]; places: World["places"]; fibre: boolean }
-export interface MiniView { id: number; code: string; name: string; state: State; p: Vec; battery: number; linked: boolean; hops: number; via: number; fibre: number; fibreOk: boolean; voxels: number; heard: number; place: string; branca: number }
+import type { Event, Find, Phase, Recovery, SiteId, State, Vec, World } from "@mussol/engine";
+export interface SiteInfo { id: SiteId; name: string; brief: string; nx: number; ny: number; nz: number; ground: number; rally: Vec; anchors: Vec[]; places: World["places"]; fibre: boolean; runway: { from: Vec; to: Vec; stop: Vec } }
+export interface MiniView { id: number; code: string; name: string; state: State; p: Vec; battery: number; linked: boolean; hops: number; via: number; fibre: number; fibreOk: boolean; voxels: number; packed: boolean; heard: number; place: string; branca: number }
 export interface Snap {
-  t: number; phase: Phase; speed: number; coverage: number; volume: number; jammed: boolean;
+  t: number; phase: Phase; speed: number; coverage: number; volume: number; jammed: boolean; recovery: Recovery | null;
   carrier: { p: Vec; heading: number; bank: number; on: boolean; gone: boolean }; minis: MiniView[]; brancas: { id: number; p: Vec; state: string; docked: number }[];
   finds: Find[]; events: Event[]; levels: { z: number; known: number; total: number }[]; history: { t: number; coverage: number; linked: number; air: number }[];
 }

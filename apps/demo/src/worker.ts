@@ -7,15 +7,15 @@ const STEP = 0.2;
 function snap() {
   if (m.fresh.length) { const at = Int32Array.from(m.fresh); m.fresh.length = 0; say({ kind: "voxels", at }, [at.buffer]); }
   say({ kind: "snap", snap: {
-    t: m.t, phase: m.phase, speed, coverage: m.coverage, volume: m.known, jammed: m.jammed, carrier: { ...m.carrier }, brancas: m.brancas.map((b) => ({ id: b.id, p: b.p, state: b.state, docked: b.docked.length })),
-    minis: m.drones.map((d) => ({ id: d.id, code: d.code, name: d.name, state: d.state, p: d.p, battery: Math.max(0, d.battery), linked: d.linked, hops: d.hops, via: d.via, fibre: d.fibre, fibreOk: d.fibreOk, voxels: d.voxels, heard: d.heard, place: d.state === "cell" ? "On board" : d.state === "home" ? "Meeting point" : m.placeOf(d.p), branca: d.branca })),
+    t: m.t, phase: m.phase, speed, coverage: m.coverage, volume: m.known, jammed: m.jammed, recovery: m.recovery && { ...m.recovery }, carrier: { ...m.carrier }, brancas: m.brancas.map((b) => ({ id: b.id, p: b.p, state: b.state, docked: b.docked.length })),
+    minis: m.drones.map((d) => ({ id: d.id, code: d.code, name: d.name, state: d.state, p: d.p, battery: Math.max(0, d.battery), linked: d.linked, hops: d.hops, via: d.via, fibre: d.fibre, fibreOk: d.fibreOk, voxels: d.voxels, packed: d.packed, heard: d.heard, place: d.state === "cell" ? "On board" : d.packed ? "In its cassette" : d.state === "home" ? "Meeting point" : m.placeOf(d.p), branca: d.branca })),
     finds: m.finds, events: m.events.slice(-250), levels: m.levels, history: m.history,
   } });
 }
 function lines() { say({ kind: "lines", lines: m.drones.filter((d) => d.line.length > 1).map((d) => ({ id: d.id, ok: d.fibreOk, at: Float32Array.from([...d.line, ...(d.fibreOk ? [d.p] : [])].flat()) })) }); }
 function fresh(o: Extract<ToWorker, { kind: "new" }>) {
   m = new Mission({ site: o.site, fibre: o.fibre, seed: o.seed }); speed = o.speed; owed = 0; const w = m.world;
-  say({ kind: "site", site: { id: w.id, name: w.name, brief: w.brief, nx: w.nx, ny: w.ny, nz: w.nz, ground: w.ground, rally: w.rally, anchors: w.anchors, places: w.places, fibre: o.fibre } });
+  say({ kind: "site", site: { id: w.id, name: w.name, brief: w.brief, nx: w.nx, ny: w.ny, nz: w.nz, ground: w.ground, rally: w.rally, anchors: w.anchors, places: w.places, fibre: o.fibre, runway: m.runway } });
   if (o.start) m.start(); snap(); lines();
 }
 setInterval(() => {

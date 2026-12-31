@@ -1,6 +1,6 @@
 # Release and recovery
 
-The minis leave in the air and come back on the ground. This page is the design. The demo flies it from the approach to the landing of the last mini.
+The minis leave in the air and come back on the ground. This page is the design. The demo flies all of it, from the approach to the second take-off.
 
 ## Release
 
@@ -15,12 +15,22 @@ The minis leave in the air and come back on the ground. This page is the design.
 
 1. Each mini knows how much battery the way back needs, and flies to the meeting point in time. They land one by one.
 2. The team folds them and puts them in a **cassette**, nose down. The gold feet of the mini are its contacts, and the cassette charges it.
-3. The Duc lands on a short runway. The empty cassette comes out from below, and a full one goes in.
+3. The Duc lands on a short runway. The used cassette comes out from below, and a charged one goes in.
 4. The Duc takes off again. With two sets of minis, one flies while the other charges.
+
+![On the runway: the used cassette is out, and the charged one goes in](../images/recovery.jpg)
 
 ![A cassette with 36 minis](../images/cassette.jpg)
 
 The Fils go back to their Branca with a new reel, and the fibre that was laid is collected.
+
+## In the demo
+
+When the last mini is back, **Operations** shows the runway and the **Cassette change**, step by step. **See it closely** takes you there again. To see it soon, press **10x**, or **Return all**.
+
+It takes between two and three minutes from the last mini to the second take-off. The flight of the Duc and its run on the runway are calculated: 88 m to take off and 70 m to stop. The times of the team are assumed, until they can be measured: 3 s to fold a mini, 20 s to take a cassette out and 25 s to put one in.
+
+If you press **Return all** during the release, the cells close. The minis that are out come straight back, and the others land with the Duc.
 
 ## Why not in the air
 

@@ -2,7 +2,7 @@ import type { Find, Phase, State } from "@mussol/engine";
 import type { MiniView } from "../protocol";
 import { pct, pickFind, pickMini } from "../store";
 import { Icon } from "./Icon";
-export const PHASE: Record<Phase, string> = { ready: "Ready", survey: "Survey", release: "Release", search: "Search", return: "Return", done: "Complete" };
+export const PHASE: Record<Phase, string> = { ready: "Ready", survey: "Survey", release: "Release", search: "Search", return: "Return", recovery: "Recovery", done: "Complete" };
 export const STATE: Record<State, string> = { cell: "On board", falling: "Unfolding", exploring: "Exploring", carrying: "Bringing its map", posting: "Going to a post", post: "Radio post", returning: "Coming back", home: "Back", down: "Down" };
 export const isUp = (m: MiniView) => !["cell", "home", "down"].includes(m.state);
 export const isOut = (m: MiniView) => !["cell", "home"].includes(m.state);

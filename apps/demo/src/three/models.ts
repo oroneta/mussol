@@ -78,15 +78,15 @@ export function duc(big = false, open = 1, far = false) {
   const L = x1 - x0, cx = (x0 + x1) / 2, y = FLOOR, deep = 0.13 * (big ? 0.7 : 1);
   add(g, new T.BoxGeometry(L, 0.006, zb * 2), M.dark, [cx, y + deep, 0]); for (const s of [1, -1]) { add(g, new T.BoxGeometry(L + 0.02, deep, 0.012), M.graphite, [cx, y + deep / 2, zb * s]); add(g, new T.BoxGeometry(0.012, deep, zb * 2), M.graphite, [s > 0 ? x1 : x0, y + deep / 2, 0]); }
   const o = new T.Object3D(), many = (geo: T.BufferGeometry, m: T.Material, at: [number, number, number, number, number, number][]) => { const q = new T.InstancedMesh(geo, m, at.length); at.forEach(([x, h, z, a, b, c], i) => { o.position.set(x, h, z); o.scale.set(a, b, c); o.updateMatrix(); q.setMatrixAt(i, o.matrix); }); g.add(q); return q; }, unit = new T.BoxGeometry(1, 1, 1), t = 0.007 * (big ? 0.6 : 1);
-  many(unit, M.graphite, bays.flatMap(([bx, bz]) => Array.from({ length: 7 }, (_, i) => i).flatMap((i) => [[bx + (i - 3) * px, y + 0.05, bz, t, 0.09, D], [bx, y + 0.05, bz + (i - 3) * pz, W, 0.09, t]] as [number, number, number, number, number, number][])));
-  many(unit, M.violet, bays.flatMap(([bx, bz]) => [-1, 1].flatMap((s) => [[bx, y + 0.003, bz + (s * D) / 2, W, 0.004, t], [bx + (s * W) / 2, y + 0.003, bz, t, 0.004, D]] as [number, number, number, number, number, number][])));
+  const grid = many(unit, M.graphite, bays.flatMap(([bx, bz]) => Array.from({ length: 7 }, (_, i) => i).flatMap((i) => [[bx + (i - 3) * px, y + 0.05, bz, t, 0.09, D], [bx, y + 0.05, bz + (i - 3) * pz, W, 0.09, t]] as [number, number, number, number, number, number][])));
+  grid.name = "cells"; many(unit, M.violet, bays.flatMap(([bx, bz]) => [-1, 1].flatMap((s) => [[bx, y + 0.003, bz + (s * D) / 2, W, 0.004, t], [bx + (s * W) / 2, y + 0.003, bz, t, 0.004, D]] as [number, number, number, number, number, number][])));
   if (!far) {
     // From below one sees the face of each mini: the head, the visor and the light
     const f = k * 0.76, cells = bays.flatMap(([bx, bz]) => Array.from({ length: 36 }, (_, i) => [bx + ((i % 6) - 2.5) * px, bz + (Math.floor(i / 6) - 2.5) * pz])), put = (dx: number, dy: number, a: number, b: number, c: number) => cells.map(([x, z]) => [x + dx * f, y + dy * f, z, a * f, b * f, c * f] as [number, number, number, number, number, number]);
     many(loft([[-0.5, 0.5, 0.5, 0.5, 0, 3], [0.36, 0.5, 0.5, 0.5, 0, 3], [0.5, 0.4, 0.4, 0.4, 0, 3]], 20).rotateZ(-Math.PI / 2), M.light, put(0, 0.062, 0.078, 0.07, 0.05)); many(unit, M.glass, put(0.012, 0.026, 0.034, 0.006, 0.034)); many(unit, M.lamp, put(-0.026, 0.026, 0.006, 0.006, 0.026));
     many(new T.CylinderGeometry(0.5, 0.5, 1, 14), M.metal, cells.flatMap(([x, z]) => [1, -1].map((s) => [x, y + 0.055 * f, z + s * 0.041 * f, 0.022 * f, 0.06 * f, 0.022 * f] as [number, number, number, number, number, number])));
   }
-  for (const s of [1, -1]) { const h = new T.Group(); h.position.set(cx, y, zb * s); h.rotation.x = -s * open * 1.62; g.add(h); add(h, new T.BoxGeometry(L, 0.009, zb - 0.004), M.skin, [0, -0.003, (-zb / 2) * s]); }
+  for (const s of [1, -1]) { const h = new T.Group(); h.name = "door"; h.userData.side = s; h.position.set(cx, y, zb * s); h.rotation.x = -s * open * 1.62; g.add(h); add(h, new T.BoxGeometry(L, 0.009, zb - 0.004), M.skin, [0, -0.003, (-zb / 2) * s]); }
   return g;
 }
 
@@ -128,9 +128,16 @@ export function branca(far = false) {
   for (const s of [1, -1]) { add(g, new T.BoxGeometry(0.2, 0.008, 0.012), M.carbon, [0, 0.235, 0.17 * s]); add(g, new T.BoxGeometry(0.012, 0.008, 0.12), M.carbon, [0, 0.215, 0.12 * s], [-s * 0.35, 0, 0]); const f = mini(s > 0 ? "F3" : "F10", 1, far); f.position.set(0, 0.268, 0.17 * s); f.traverse((x) => { if (x instanceof T.Mesh && x.geometry instanceof T.TubeGeometry) x.visible = false; }); g.add(f); add(g, new T.TorusGeometry(0.012, 0.004, 10, 24), M.cyan, [-0.11, 0.13, 0.04 * s], [0, Math.PI / 2, 0]); }
   return g;
 }
+/** How high the body of a Duc 40 stands over the ground, and its three wheels. In flight they are inside. */
+export const STAND = 0.495;
+export function gear() {
+  const g = new T.Group();
+  for (const [x, z] of [[0.7, 0], [-0.34, 0.6], [-0.34, -0.6]]) { const leg = new T.Group(), y = skin(x, z, false) + 0.02, wheel = 0.062, long = STAND + y - wheel; leg.position.set(x, y, z); g.add(leg); add(leg, new T.CylinderGeometry(0.014, 0.018, long, 14), M.metal, [0, -long / 2, 0]); add(leg, new T.CylinderGeometry(wheel, wheel, 0.045, 28), M.carbon, [0, -long, 0], [Math.PI / 2, 0, 0]); add(leg, new T.CylinderGeometry(0.03, 0.03, 0.05, 20), M.graphite, [0, -long, 0], [Math.PI / 2, 0, 0]); }
+  return g;
+}
 /** The cassette: 36 cells in one piece, the whole bay of a Duc 40. The minis stand nose down, and one shows how it goes in. */
-export function cassette() {
-  const g = new T.Group(), px = 0.092, pz = 0.086, W = 6 * px, D = 6 * pz, H = 0.15, o = new T.Object3D(), cells = Array.from({ length: 36 }, (_, i) => [((i % 6) - 2.5) * px, (Math.floor(i / 6) - 2.5) * pz, i === 32 ? 0.17 : 0]);
+export function cassette(raised = true) {
+  const g = new T.Group(), px = 0.092, pz = 0.086, W = 6 * px, D = 6 * pz, H = 0.15, o = new T.Object3D(), cells = Array.from({ length: 36 }, (_, i) => [((i % 6) - 2.5) * px, (Math.floor(i / 6) - 2.5) * pz, raised && i === 32 ? 0.17 : 0]);
   for (let i = 0; i < 7; i++) { const edge = i === 0 || i === 6; add(g, new T.BoxGeometry(edge ? 0.006 : 0.002, H, D), edge ? M.skin : M.graphite, [(i - 3) * px, H / 2, 0]); add(g, new T.BoxGeometry(W, H, edge ? 0.006 : 0.002), edge ? M.skin : M.graphite, [0, H / 2, (i - 3) * pz]); }
   for (const s of [1, -1]) {
     add(g, new T.BoxGeometry(W + 0.022, 0.012, 0.014), M.graphite, [0, H - 0.004, (D / 2 + 0.006) * s]); add(g, new T.BoxGeometry(0.014, 0.012, D + 0.022), M.graphite, [(W / 2 + 0.006) * s, H - 0.004, 0]); add(g, new T.BoxGeometry(W * 0.5, 0.004, 0.003), M.violet, [0, 0.035, (D / 2 + 0.004) * s]);
@@ -138,7 +145,7 @@ export function cassette() {
     for (const t of [1, -1]) add(g, new T.BoxGeometry(0.034, 0.012, 0.012), M.graphite, [(W / 2 + 0.018) * s, 0.085, 0.07 * t]); add(g, new T.CylinderGeometry(0.009, 0.009, 0.15, 18), M.metal, [(W / 2 + 0.034) * s, 0.085, 0], [Math.PI / 2, 0, 0]); for (let i = 0; i < 4; i++) add(g, new T.BoxGeometry(0.012, 0.02, 0.003), M.gold, [(i - 1.5) * 0.02 + 0.19, 0.075, (D / 2 + 0.004) * s]);
   }
   const m = mini("XS", 0, true); m.updateMatrixWorld(true);
-  m.traverse((x) => { if (!(x instanceof T.Mesh)) return; const q = new T.InstancedMesh(x.geometry, x.material, 36); cells.forEach(([cx, cz, up], i) => { o.position.set(cx - 0.018, 0.085 + up, cz); o.rotation.set(0, 0, -Math.PI / 2); o.updateMatrix(); q.setMatrixAt(i, o.matrix.clone().multiply(x.matrixWorld)); }); g.add(q); });
+  m.traverse((x) => { if (!(x instanceof T.Mesh)) return; const q = new T.InstancedMesh(x.geometry, x.material, 36); q.name = "load"; cells.forEach(([cx, cz, up], i) => { o.position.set(cx - 0.018, 0.085 + up, cz); o.rotation.set(0, 0, -Math.PI / 2); o.updateMatrix(); q.setMatrixAt(i, o.matrix.clone().multiply(x.matrixWorld)); }); g.add(q); });
   return g;
 }
 export const model = (code: string, open = 1) => (code === "C" ? cassette() : code === "D40" ? duc(false, open) : code === "D240" ? duc(true, open) : code === "B" ? branca() : mini(code, open));

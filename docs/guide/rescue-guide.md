@@ -42,7 +42,11 @@ Press a mini to see its place, its link, its battery and the map from where it i
 
 ## Return all
 
-It is at the top of every screen. All the minis stop what they do and go to the meeting point.
+It is at the top of every screen. All the minis stop what they do and go to the meeting point. The ones that are still in the Duc stay on board.
+
+## When everybody is back
+
+The phase is **Recovery**. The Duc lands and changes its cassette, and **Operations** shows each step. You can go on with the people that wait for a decision.
 
 ## On a phone
 

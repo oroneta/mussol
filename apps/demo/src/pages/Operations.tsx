@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import type { Find } from "@mussol/engine";
+import type { Find, Recovery } from "@mussol/engine";
 import type { MiniView } from "../protocol";
 import { clock, go, pct, pickFind, pickMini, send, set, useApp } from "../store";
 import { Battery, FindLine, Glyph, isOut, KIND, linkOf, MiniLine, STATE, tone, Verdict } from "../ui/bits";
@@ -15,11 +15,19 @@ function Overview() {
   const snap = useApp((s) => s.snap)!, open = snap.finds.filter((f) => f.verdict === "open"), sure = snap.finds.filter((f) => f.verdict === "person"), out = snap.minis.filter(isOut), rank = (m: MiniView) => (m.state === "down" ? 0 : tone(m) ? 1 : m.code[0] === "F" ? 2 : 3), last = snap.events.slice(-3).reverse();
   return (<>
     {open.length > 0 && <section className="card alert"><header><div><h2>{open.length === 1 ? "1 possible person" : `${open.length} possible people`}</h2><small>A person decides, always</small></div></header><ul>{open.slice(0, 4).map((f) => <li key={f.id}><FindLine f={f} /></li>)}</ul>{open.length > 4 && <button type="button" className="link" onClick={() => go("people")}>See all {open.length}</button>}</section>}
-    <section className="card"><h2>{snap.phase === "done" ? "Mission complete" : snap.phase === "survey" ? "Duc 40 looks from above" : snap.phase === "release" ? "Cells opening" : "Now"}</h2>
+    {snap.recovery && <Change r={snap.recovery} done={snap.phase === "done"} />}
+    <section className="card"><h2>{snap.phase === "done" ? "Mission complete" : snap.phase === "survey" ? "Duc 40 looks from above" : snap.phase === "release" ? "Cells opening" : snap.phase === "recovery" ? "Everybody is back" : "Now"}</h2>
       <div className="bar big" role="img" aria-label={`${pct(snap.coverage)} on the map`}><i style={{ width: pct(snap.coverage, 1) }} /></div><p className="quiet">{pct(snap.coverage)} of what can be reached is on the map{sure.length > 0 && `, and ${sure.length} ${sure.length === 1 ? "person" : "people"} confirmed`}.</p>
       <ul className="news">{last.map((e) => <li key={`${e.t}${e.text}`} className={e.tone}><time>{clock(e.t)}</time><span>{e.text}</span></li>)}</ul></section>
-    <section className="card"><header><h2>{out.length} minis outside</h2><small>of {snap.minis.length}</small></header>{out.length ? <ul>{[...out].sort((a, b) => rank(a) - rank(b) || a.id - b.id).map((m) => <li key={m.id}><MiniLine m={m} /></li>)}</ul> : <p className="quiet">{snap.phase === "done" ? "All of them are at the meeting point." : "They wait in their cells until the site has been seen from above."}</p>}</section>
+    {(!snap.recovery || out.length > 0) && <section className="card"><header><h2>{out.length} minis outside</h2><small>of {snap.minis.length}</small></header>{out.length ? <ul>{[...out].sort((a, b) => rank(a) - rank(b) || a.id - b.id).map((m) => <li key={m.id}><MiniLine m={m} /></li>)}</ul> : <p className="quiet">They wait in their cells until the site has been seen from above.</p>}</section>}
   </>);
+}
+/** The way back on board, step by step. */
+function Change({ r, done }: { r: Recovery; done: boolean }) {
+  const order = ["landing", "out", "in", "takeoff"], now = done ? (r.change ? 4 : 1) : order.indexOf(r.step), steps = r.change ? ["Duc 40 lands", "The used cassette comes out", "A charged one goes in", "Duc 40 takes off"] : ["Duc 40 lands with its minis"];
+  return <section className="card"><header><h2>{r.change ? "Cassette change" : "Landing"}</h2><button type="button" className="link" onClick={() => stage?.go("runway")}>See it closely</button></header>
+    <ol className="steps">{steps.map((s, i) => <li key={s} className={i < now ? "ok" : i === now ? "now" : ""} aria-current={i === now ? "step" : undefined}><i>{i < now && <Icon name="check" size={12} />}</i>{s}</li>)}</ol>
+    {r.toPack > 0 && <><div className="bar big" role="img" aria-label={`${r.packed} of ${r.toPack} minis in their cassette`}><i style={{ width: `${(r.packed / r.toPack) * 100}%` }} /></div><p className="quiet">{r.packed} of {r.toPack} minis folded into their cassette, at the meeting point.</p></>}</section>;
 }
 const Close = ({ act }: { act: () => void }) => <button type="button" className="icon-btn" aria-label="Close" onClick={act}><Icon name="close" /></button>;
 function MiniCard({ m }: { m: MiniView }) {
